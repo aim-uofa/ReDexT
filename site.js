@@ -445,6 +445,11 @@ function mountRenderedGallery(host, group) {
   const poster = viewport.querySelector(".rendered-poster");
   const view = host.querySelector(".rendered-view");
   const error = host.querySelector(".video-error");
+  const caption = host.querySelector(".gallery-caption");
+  const policyNote = {
+    hands: "Each robot hand uses a separately trained policy.",
+    bimanual: "The single-hand policy uses mirrored control for the left hand.",
+  }[group];
   const selectErrors = bindTrackingErrors(host.querySelector(".tracking-errors"), video);
   const viewLabels = views.map(name => element("span", ["ReDexT", "Sharpa", "Bimanual Sharpa"].includes(name) ? "policy-view" : "", name));
   viewport.querySelector(".rendered-labels").append(...viewLabels);
@@ -464,12 +469,18 @@ function mountRenderedGallery(host, group) {
   }
 
   function showCase(index) {
-    const source = "assets/rendered/" + group + "/" + cases[index].id;
+    const {id, errors} = cases[index];
+    const source = "assets/rendered/" + group + "/" + id;
     video.pause();
     error.hidden = true;
     select.selectedIndex = index;
     count.textContent = (index + 1) + " / " + cases.length;
-    selectErrors(cases[index].errors);
+    selectErrors(errors);
+    caption.textContent = [
+      policyNote,
+      errors && "Errors use the MANO reference pose closest in time. Click a plot to jump to that frame.",
+    ].filter(Boolean).join(" ");
+    caption.hidden = !caption.textContent;
     poster.src = source + ".webp";
     poster.hidden = false;
     video.src = source + ".mp4";
@@ -834,9 +845,6 @@ function showHands() {
   byId("bimanual-videos").hidden = !isBimanual;
   byId(isBimanual ? "hand-videos" : "bimanual-videos").querySelector("video")?.pause();
   markSelected(byId("hand-modes"), state.handMode);
-  byId("hand-note").textContent = isBimanual
-    ? "The single-hand policy uses mirrored control for the left hand."
-    : "Each robot hand uses a separately trained policy.";
 }
 
 mountRenderedGallery(byId("method-videos"), "methods");

@@ -26,7 +26,7 @@
   <title>ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting</title>
   <link rel="stylesheet" href="styles.css?v=dede5c6d">
   <script src="site-data.js" defer></script>
-  <script src="site.js?v=08b147da" defer></script>
+  <script src="site.js?v=fd0ace8c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
     </header>
     <nav class="contents" aria-label="Project sections">
       <a href="#overview">Overview</a>
-      <a href="#pipeline">Pipeline</a>
+      <a href="#pipeline">Method</a>
       <a href="#comparison">Baselines</a>
       <a href="#training">Training</a>
       <a href="#adaptation">Adaptation</a>
@@ -76,12 +76,12 @@
     </section>
 
     <section id="pipeline" class="chapter" aria-labelledby="pipeline-title">
-      <h2 id="pipeline-title">Retargeting pipeline</h2>
+      <h2 id="pipeline-title">Two-stage training and zero-shot execution</h2>
       <figure class="project-overview">
-        <a href="assets/pipeline.png" aria-label="View the full-size paper pipeline figure">
+        <a href="assets/pipeline.png" aria-label="View Figure 2 at full size">
           <img src="assets/pipeline.png" width="2000" height="900" loading="lazy" alt="Two training stages use control augmentation and task expansion. At deployment the shared residual policy corrects inverse-kinematics commands using simulator feedback.">
         </a>
-        <figcaption>Figure 2. Two-stage training and zero-shot execution.</figcaption>
+        <figcaption>Figure 2. Stage 1 perturbs optimized commands. Stage 2 uses inverse-kinematics commands on a wider range of motions.</figcaption>
       </figure>
     </section>
 
@@ -163,7 +163,6 @@
       </div>
       <div id="hand-videos"></div>
       <div id="bimanual-videos" hidden></div>
-      <p class="source-note" id="hand-note"></p>
       <details class="data-detail"><summary>Single-run results for the additional hands</summary><div id="hand-values"></div></details>
     </section>
 
@@ -251,8 +250,8 @@
           </div>
         </div>
         <dl class="tracking-legend"></dl>
-        <p class="source-note">Errors use the nearest MANO reference pose in time. Click a plot to seek.</p>
       </section>
+      <p class="source-note gallery-caption" hidden></p>
     </div>
   </template>
 </body>
