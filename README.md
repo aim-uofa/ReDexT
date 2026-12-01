@@ -1,5 +1,4 @@
-<h1 align="center">ReDexT</h1>
-<h3 align="center">Learning a Generalizable Residual Policy for Dexterous Retargeting</h3>
+<h1 align="center">ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting</h1>
 
 <p align="center"><a href="https://chuan-10.github.io/">Jin-Chuan Shi</a><sup>*</sup> · Yangjinhui Xu<sup>*</sup> · Liyang Li · <a href="https://z-mu-z.github.io/">Muzhi Zhu</a> · Jiadong Hong · Yue Hu · <a href="https://stan-haochen.github.io/">Hao Chen</a> · <a href="https://cshen.github.io/">Chunhua Shen</a></p>
 
@@ -14,19 +13,19 @@
   <strong><a href="https://aim-uofa.github.io/ReDexT/assets/paper.pdf">Paper</a></strong>
 </p>
 
-ReDexT learns shared residual feedback for dexterous retargeting. A trained policy corrects inverse-kinematics commands to execute new human hand-object trajectories with frozen weights, and supports optional local or shared adaptation for improved tracking.
+ReDexT learns a shared residual policy that adjusts inverse-kinematics commands using the reference motion and robot state. Control augmentation and broader motion coverage improve zero-shot retargeting. The same policy can be adapted to one trajectory or to a set of target trajectories.
+
+The [project page](https://aim-uofa.github.io/ReDexT/) includes the paper, interactive comparisons, and simulation videos across five robotic hands.
 
 ## Code release
 
 The implementation is being prepared for release. This repository will host the code and instructions for training and evaluation.
 
-The project page contains the paper, quantitative results, and simulation videos across five robot hands.
-
 ## Citation
 
 ```bibtex
 @misc{shi2026redext,
-  title = {ReDexT: Learning a Generalizable Residual Policy for Dexterous Retargeting},
+  title = {{ReDexT}: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting},
   author = {Shi, Jin-Chuan and Xu, Yangjinhui and Li, Liyang and Zhu, Muzhi and Hong, Jiadong and Hu, Yue and Chen, Hao and Shen, Chunhua},
   year = {2026},
   url = {https://aim-uofa.github.io/ReDexT/}
