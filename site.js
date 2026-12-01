@@ -293,13 +293,13 @@ function drawTrackingPlot(host, width, errors, metric) {
   for (const index of [0, 1, 2, 3, 4]) {
     const value = index * step;
     const py = y(value / metric.scale);
-    ticks.push(`<line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#e4e7de"></line>`);
+    ticks.push(`<line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#e1e1e1"></line>`);
     ticks.push(`<text x="${left - 6}" y="${py + 4}" text-anchor="end">${Number(value.toPrecision(3))}</text>`);
   }
   for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
     const frame = fraction * errors.frameCount;
     const px = x(frame);
-    ticks.push(`<line x1="${px}" x2="${px}" y1="${top}" y2="${bottom}" stroke="#eef0e9"></line>`);
+    ticks.push(`<line x1="${px}" x2="${px}" y1="${top}" y2="${bottom}" stroke="#ededed"></line>`);
     const anchor = fraction === 0 ? "start" : fraction === 1 ? "end" : "middle";
     ticks.push(`<text x="${px}" y="${bottom + 15}" text-anchor="${anchor}">${Number((frame / errors.fps).toPrecision(3))}</text>`);
   }
@@ -316,7 +316,7 @@ function drawTrackingPlot(host, width, errors, metric) {
   host.innerHTML = `<svg class="chart-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"
     role="img" aria-label="${metric.label} over video time">
     ${ticks.join("")}${paths.join("")}
-    <line class="tracking-cursor" y1="${top}" y2="${bottom}" stroke="#364740" stroke-dasharray="3 3" visibility="hidden"></line>
+    <line class="tracking-cursor" y1="${top}" y2="${bottom}" stroke="#404040" stroke-dasharray="3 3" visibility="hidden"></line>
     ${markers.join("")}
     <text class="axis-label" x="${(left + right) / 2}" y="${height - 4}" text-anchor="middle">Video time / s</text>
     </svg>`;
@@ -645,19 +645,19 @@ function drawRateCurves(host, series, metric, selection, axis, styleFor) {
 
   for (const percent of [0, 25, 50, 75, 100]) {
     lines.push('<line x1="' + plot.left + '" x2="' + plot.right + '" y1="' + y(percent) + '" y2="' +
-      y(percent) + '" stroke="#e4e7de"></line><text x="' + (plot.left - 7) + '" y="' + (y(percent) + 4) +
+      y(percent) + '" stroke="#e1e1e1"></line><text x="' + (plot.left - 7) + '" y="' + (y(percent) + 4) +
       '" text-anchor="end">' + percent + "</text>");
   }
   for (const value of axis.ticks) {
     lines.push('<line x1="' + x(value) + '" x2="' + x(value) + '" y1="' + plot.top + '" y2="' +
-      plot.bottom + '" stroke="#eef0e9"></line><text x="' + x(value) + '" y="' + (plot.bottom + 18) +
+      plot.bottom + '" stroke="#ededed"></line><text x="' + x(value) + '" y="' + (plot.bottom + 18) +
       '" text-anchor="middle">' + value + "</text>");
   }
   lines.push('<text class="axis-label" x="' + plot.left + '" y="11">' + metricNames[metric] + ' (%)</text>');
   lines.push('<text class="axis-label" x="' + ((plot.right + plot.left) / 2) + '" y="' + (height - 6) +
     '" text-anchor="middle">' + escape(axis.label) + "</text>");
   lines.push('<line x1="' + pointX(selected) + '" x2="' + pointX(selected) + '" y1="' + plot.top + '" y2="' +
-    plot.bottom + '" stroke="#889890" stroke-dasharray="3 4"></line>');
+    plot.bottom + '" stroke="#888" stroke-dasharray="3 4"></line>');
   for (const [index, row] of series.entries()) {
     const {fill, line, dash} = styleFor(index);
     const segments = [[]];
@@ -693,7 +693,7 @@ function drawRateCurves(host, series, metric, selection, axis, styleFor) {
       const description = escape(row.name + ", " + axis.describe(point) + ", " + metricNames[metric] + " " + asPercent(point[metric]));
       markers.push('<circle cx="' + cx + '" cy="' + cy +
         '" r="' + (selectedPoint ? 5.5 : 3.4) +
-        '" fill="#fffefa" stroke="' + line + '" stroke-width="' + (selectedPoint ? 2.7 : 1.8) + '"></circle>');
+        '" fill="#fff" stroke="' + line + '" stroke-width="' + (selectedPoint ? 2.7 : 1.8) + '"></circle>');
       markers.push('<circle class="plot-point" cx="' + cx + '" cy="' + cy + '" r="8" fill="transparent" tabindex="0" role="button" ' +
         'data-series="' + index + '" data-step="' + step + '" aria-label="' + description + '"><title>' + description + '</title></circle>');
     }
