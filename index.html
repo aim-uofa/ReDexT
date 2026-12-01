@@ -76,12 +76,12 @@
     </section>
 
     <section id="pipeline" class="chapter" aria-labelledby="pipeline-title">
-      <h2 id="pipeline-title">Two-stage training and zero-shot execution</h2>
+      <h2 id="pipeline-title">Method overview</h2>
       <figure class="project-overview">
         <a href="assets/pipeline.png" aria-label="View Figure 2 at full size">
           <img src="assets/pipeline.png" width="2000" height="900" loading="lazy" alt="Two training stages use control augmentation and task expansion. At deployment the shared residual policy corrects inverse-kinematics commands using simulator feedback.">
         </a>
-        <figcaption>Figure 2. Stage 1 perturbs optimized commands. Stage 2 uses inverse-kinematics commands on a wider range of motions.</figcaption>
+        <figcaption>Figure 2. <b>a.</b> Stage 1 perturbs optimized commands. <b>b.</b> Stage 2 expands training to more motions using inverse-kinematics commands. <b>c.</b> During zero-shot execution, the policy corrects IK commands using the current state and reference motion.</figcaption>
       </figure>
     </section>
 
