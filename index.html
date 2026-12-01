@@ -24,9 +24,9 @@
   <link rel="canonical" href="https://aim-uofa.github.io/ReDexT/">
   <link rel="icon" href="assets/favicon.svg?v=f6a317e4" type="image/svg+xml">
   <title>ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting</title>
-  <link rel="stylesheet" href="styles.css?v=67eb2504">
+  <link rel="stylesheet" href="styles.css?v=dede5c6d">
   <script src="site-data.js" defer></script>
-  <script src="site.js?v=c0559f7f" defer></script>
+  <script src="site.js?v=08b147da" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,15 +67,12 @@
         <summary>Abstract</summary>
         <p>Dexterous retargeting requires robot hands to reproduce human manipulation despite differences in hand morphology and contact geometry. Kinematic mappings provide robot commands, but preserving the demonstrated object motion often requires further optimization for each trajectory. We present ReDexT, a shared residual policy that adjusts these commands using the execution state and reference motion. Our training combines control augmentation with broader motion coverage to improve generalization to new trajectories. We first perturb successful optimized control sequences while retaining their motion targets, then expand training to additional trajectories using inverse-kinematics commands. On 256 benchmark cases in single-hand simulation, ReDexT achieves 56.12% zero-shot success, compared with 51.72% for ManipTrans and 49.87% for SPIDER. Adapting one policy on the evaluated targets raises success to 81.38% after 10k updates. Single-trajectory adaptation raises unseen-object success from 28.25% to 60.45% in 7.3 minutes per trajectory on average. Ablations identify control augmentation and motion coverage as the main contributors to zero-shot performance. Separately trained policies extend the procedure to four additional robot hands.</p>
       </details>
-      <details class="project-detail paper-figures">
-        <summary>Paper overview figure</summary>
-        <figure class="project-overview">
-          <a href="assets/teaser.png" aria-label="View the full-size ReDexT overview">
-            <img src="assets/teaser.png" width="2000" height="592" loading="lazy" alt="ReDexT adjusts inverse-kinematics commands with a residual policy. Control perturbations improve zero-shot success, and adaptation further improves success and horizon completion.">
-          </a>
-          <figcaption>ReDexT adjusts inverse-kinematics commands using reference motion and the execution state. Control augmentation improves zero-shot success in both training stages. Adaptation further improves tracking on the target trajectories.</figcaption>
-        </figure>
-      </details>
+      <figure class="project-overview" aria-label="Paper overview figure">
+        <a href="assets/teaser.png" aria-label="View the full-size ReDexT overview">
+          <img src="assets/teaser.png" width="2000" height="592" alt="ReDexT adjusts inverse-kinematics commands with a residual policy. Control perturbations improve zero-shot success, and adaptation further improves success and horizon completion.">
+        </a>
+        <figcaption>Figure 1. ReDexT reaches 56.1% success zero-shot and 81.4% after adapting one shared policy to the same 256 targets.</figcaption>
+      </figure>
     </section>
 
     <section id="pipeline" class="chapter" aria-labelledby="pipeline-title">
@@ -90,17 +87,14 @@
 
     <section id="comparison" class="chapter" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Baseline comparison</h2>
-      <p class="section-note">Selected reference motions across four methods. Turn off Auto-advance to loop the current motion. Playback settings apply to all galleries.</p>
       <div id="method-videos"></div>
-      <p class="source-note">ReDexT, FlashDexRetarget, and DexTrack execute zero-shot with shared Sharpa policies. ManipTrans fits a Shadow policy to each trajectory in PhysX.</p>
       <div class="benchmark" aria-labelledby="benchmark-title">
         <div class="card-heading">
           <h3 id="benchmark-title">Scores across 256 cases</h3>
           <div class="segmented" id="benchmark-metrics" role="group" aria-label="Benchmark metric"></div>
         </div>
         <div id="benchmark-chart"></div>
-        <p class="chart-observation" id="benchmark-observation" aria-live="polite"></p>
-        <p class="source-note">Main paper Table 1. Bars show means and whiskers show sample SD over three seeds. IK-only is a single run. On original-source trajectories, SR for ManipTrans and DexTrack uses the Sharpa kinematic object reference.</p>
+        <p class="source-note">Scores are three-seed means except for the single IK run. <a href="assets/paper.pdf#page=5">Table 1 in the paper</a></p>
       </div>
     </section>
 
@@ -120,7 +114,6 @@
 
     <section id="adaptation" class="chapter" aria-labelledby="adaptation-title">
       <h2 id="adaptation-title">Adaptation over time</h2>
-      <p class="section-note">Select a point to inspect its score, elapsed time, and change from zero-shot.</p>
       <div>
         <div class="card-heading controls-heading">
           <div class="segmented" id="adaptation-modes" role="group" aria-label="Adaptation protocol"></div>
@@ -159,8 +152,7 @@
             <p class="point-detail" id="single-baseline-point"></p>
           </aside>
         </div>
-        <p class="chart-observation">At the 129.0 s target, SR is 65.23% for ReDexT and 45.44% for FlashDexRetarget.</p>
-        <p class="source-note">The dashed guide marks FlashDexRetarget checkpoints unavailable during initialization. The x-axis shows mean adaptation time per trajectory from launch through checkpoint saving, with each distinct fit counted once and evaluation timed separately. Bands show sample SD across three runs of 256 cases each. See supplementary Section C.3 and Table 14 for setup details.</p>
+        <p class="source-note">Points show actual mean time from startup to checkpoint saving, excluding evaluation. The dashed segment spans four early budgets when FlashDexRetarget was still initializing. <a href="assets/paper.pdf#page=15">Fitting protocol</a></p>
       </section>
     </section>
 
@@ -185,6 +177,7 @@
           <div><dt>Object exposure</dt><dd id="metric-exposure">Seen objects appear in the training pools. Unseen objects are absent from them. All evaluation trajectories are held out from both training stages.</dd></div>
         </dl>
         <p class="source-note" id="metric-coverage">SR and Strict-SR require valid records covering at least 99% of the active reference interval, excluding the terminal hold.</p>
+        <p class="source-note">Whiskers and shaded bands show one sample standard deviation across three runs. On original-source motions, ManipTrans and DexTrack use the Sharpa kinematic object reference for SR and the MANO reference for HCR.</p>
       </details>
     </section>
     <section id="citation" class="chapter" aria-labelledby="citation-title">
@@ -258,7 +251,7 @@
           </div>
         </div>
         <dl class="tracking-legend"></dl>
-        <p class="source-note">Video traces show per-frame object errors against the nearest MANO reference pose in time. Each trace ends at its last logged frame. Click either plot to seek.</p>
+        <p class="source-note">Errors use the nearest MANO reference pose in time. Click a plot to seek.</p>
       </section>
     </div>
   </template>

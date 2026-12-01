@@ -53,7 +53,6 @@ h3 { font-size: 1.03rem; }
 section[id] { scroll-margin-top: 47px; }
 .chapter { margin-top: 27px; padding-top: 21px; border-top: 1px solid var(--line); }
 .contents + .chapter { margin-top: 20px; padding-top: 0; border-top: 0; }
-.section-note { margin: 0 0 10px; color: var(--subtle); font-size: .86rem; }
 .case-label { margin: 0 0 4px; color: var(--subtle); font-size: .78rem; font-weight: 650; }
 .benchmark { margin-top: 20px; }
 #single-baseline-title { margin-bottom: 8px; }
@@ -133,6 +132,7 @@ section[id] { scroll-margin-top: 47px; }
 .segmented button:hover { background: var(--accent-hover); color: var(--ink); }
 .segmented button[aria-pressed="true"] { color: var(--ink); background: var(--surface); border-color: var(--line); }
 .source-note { margin: 8px 0 0; color: var(--subtle); font-size: .80rem; line-height: 1.53; }
+.source-note a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
 .data-detail { margin-top: 8px; }
 .data-detail summary { cursor: pointer; color: var(--accent); font-size: .82rem; padding-block: 2px; font-weight: 650; }
 .data-detail[open] summary { margin-bottom: 9px; }
@@ -338,5 +338,4 @@ button[aria-describedby^="metric-"] { text-decoration: underline dotted; text-un
 }
 .project-detail summary { padding: 8px 12px; color: var(--accent); font-size: .87rem; font-weight: 650; cursor: pointer; }
 .project-detail > p { max-width: 94ch; margin: 0; padding: 2px 13px 13px; font-size: .93rem; }
-.paper-figures { margin-top: 11px; }
-.paper-figures .project-overview { margin: 4px 11px 13px; }
+#overview .project-overview { margin-top: 14px; }

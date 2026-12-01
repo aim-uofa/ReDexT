@@ -434,7 +434,7 @@ function mountRenderedGallery(host, group) {
   if (!cases.length) return;
   host.append(byId("rendered-gallery").content.cloneNode(true));
   if (group === "methods") {
-    host.querySelector(".video-condition strong").textContent = "Zero-shot execution and per-trajectory fitting";
+    host.querySelector(".video-condition").textContent = "ReDexT, FlashDexRetarget, and DexTrack run zero-shot on Sharpa. ManipTrans fits a Shadow policy to each trajectory in PhysX.";
   }
   const select = host.querySelector(".rendered-case");
   const previous = host.querySelector(".case-prev");
@@ -525,11 +525,6 @@ function showBenchmark() {
     pair: row[state.benchmarkMetric],
     color: palette[row.name] || colors.gray,
   })), state.benchmarkMetric);
-  const [first, second] = rows;
-  const gap = first[state.benchmarkMetric][0] - second[state.benchmarkMetric][0];
-  byId("benchmark-observation").textContent = first.name.replace("Zero-shot", "zero-shot") + " leads the next method, " +
-    second.name + ", by " + gap.toFixed(1) + " percentage points in mean " + metricNames[state.benchmarkMetric] +
-    " on this benchmark.";
 }
 
 function trainingName(name) {
@@ -568,26 +563,15 @@ function showTraining() {
     segments: trainingSegments(row.points, state.trainingMetric, state.update),
   }));
   const metric = metricNames[state.trainingMetric];
-  const note = byId("training-observation");
   const stageOne = state.stage === "stage1";
-  if (state.update === "0" && state.stage === "stage1") {
-    note.textContent = "With control augmentation, mean zero-shot " + metric + " rises from " +
-      rows[1].pair[0].toFixed(2) + "% to " + rows[0].pair[0].toFixed(2) + "%.";
-  } else if (state.update === "0") {
-    note.textContent = "At the same training budget, task expansion raises mean zero-shot " + metric + " from " +
-      rows[1].pair[0].toFixed(2) + "% to " + rows[0].pair[0].toFixed(2) + "%.";
-  } else {
-    const gap = rows[0].pair[0] - rows[1].pair[0];
-    const zeroGap = variants[0].points[0][state.trainingMetric][0] - variants[1].points[0][state.trainingMetric][0];
-    const component = stageOne ? "control augmentation" : "task expansion";
-    note.textContent = "After " + checkpointLabel(state.update) + ", the mean " + metric + " gap for " + component +
-      " is " + gap.toFixed(1) + " percentage points, compared with " + zeroGap.toFixed(1) + " points at zero-shot.";
-  }
-  byId("training-source").textContent = (stageOne
-    ? "Main paper Table 2. Each Stage 1 variant trains for 50k updates. "
-    : "Main paper Table 3. The training budget is 100k updates for all variants. ") +
-    "Each variant adapts a shared policy from its own zero-shot checkpoint. Hatching marks zero-shot and successive shades show gains at measured adaptation checkpoints. " +
-    "Whiskers show sample SD at the selected checkpoint over three seeds on 256 cases.";
+  const component = stageOne ? "Control augmentation" : "Task expansion";
+  const outcome = state.update === "0"
+    ? "zero-shot " + metric
+    : `${metric} after ${Number(state.update) / 1000}k adaptation updates`;
+  const gain = rows[0].pair[0] - rows[1].pair[0];
+  byId("training-observation").textContent = component + " adds " + gain.toFixed(1) + " percentage points to " + outcome + ".";
+  byId("training-source").textContent = "Each variant trains for " + (stageOne ? "50k" : "100k") +
+    " updates. Hatching marks zero-shot scores and darker segments show adaptation gains.";
   barChart(byId("training-chart"), rows, state.trainingMetric);
 }
 
@@ -739,30 +723,28 @@ function updateAdaptation() {
   byId("point-step-label").textContent = "Checkpoint " + (state.point + 1) + " of " + selected.points.length;
 
   const observation = byId("adaptation-observation");
+  const context = byId("point-context");
   if (isSingle) {
     const firstGain = selected.points.find(p => p[metric][0] > zeroShot);
     observation.hidden = !firstGain;
     if (firstGain) {
-      observation.textContent = "For " + selected.name.toLowerCase() + ", mean " + metricNames[metric] +
-        " first exceeds zero-shot at the " + firstGain.update.toLocaleString("en-US") + "-update checkpoint after " +
-        firstGain.x.toFixed(1) + " s of adaptation.";
+      observation.textContent = "Mean " + metricNames[metric] + " for " + selected.name.toLowerCase() +
+        " first exceeds zero-shot at the " + firstGain.x.toFixed(1) + " s checkpoint.";
     }
-    byId("point-context").textContent = "Independent evaluation takes " + point.evalSeconds.toFixed(1) + " s at this checkpoint.";
-    byId("adaptation-source").textContent = "Main paper Figure 5c and supplementary Table 13. Each fit uses 512 environments on one RTX 4090. " +
-      "Adaptation time includes initialization and checkpoint saves. The time axis excludes evaluation and cached IK generation. Shading shows sample SD across three seeds.";
+    context.textContent = "Separate evaluation takes " + point.evalSeconds.toFixed(1) + " s.";
+    byId("adaptation-source").textContent = "Each fit uses cached IK and 512 environments on one RTX 4090. Fitting time includes initialization and checkpoint saves.";
   } else {
     observation.hidden = false;
     const gap = series[0].points[state.point][metric][0] - series[1].points[state.point][metric][0];
-    observation.textContent = "At " + (state.point === 0 ? "zero-shot evaluation" : "this budget") + ", ReDexT is " +
-      gap.toFixed(1) + " percentage points ahead of FlashDexRetarget in mean " + metricNames[metric] + ".";
-    byId("point-context").textContent = point.totalMinutes
+    observation.textContent = "ReDexT leads FlashDexRetarget by " + gap.toFixed(1) + " percentage points in " +
+      metricNames[metric] + (state.point === 0 ? " before adaptation." : " at this budget.");
+    context.textContent = point.totalMinutes
       ? "Launch to checkpoint takes " + point.totalMinutes[0].toFixed(2) + " ± " + point.totalMinutes[1].toFixed(2) + " min."
-      : "One shared policy adapts on all 256 evaluated targets.";
-    byId("adaptation-source").textContent = "Main paper Figure 5b reports SR and HCR. Supplementary Table 11 reports FlashDexRetarget timing. " +
-      "Each method adapts a shared policy on the same 256 targets using 8,192 environments on one RTX 4090. " +
-      "FlashDexRetarget uses no object assistance during adaptation or evaluation. Its net budgets match the ReDexT checkpoint times and exclude initialization and checkpoint saving. " +
-      "Shading shows sample SD across three seeds.";
+      : "";
+    byId("adaptation-source").textContent = "Each method fits one policy to the same 256 targets using 8,192 environments on one RTX 4090. " +
+      "FlashDexRetarget matches each budget with unassisted training, excluding its initialization and checkpoint saves.";
   }
+  context.hidden = !context.textContent;
   drawAdaptation();
 }
 
