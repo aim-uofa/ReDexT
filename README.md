@@ -1,10 +1,10 @@
 <h1 align="center">ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting</h1>
 
-<p align="center"><a href="https://chuan-10.github.io/">Jin-Chuan Shi</a><sup>*</sup> · Yangjinhui Xu<sup>*</sup> · <a href="https://li-liyang.github.io/">Liyang Li</a> · <a href="https://z-mu-z.github.io/">Muzhi Zhu</a> · Jiadong Hong · Yue Hu · <a href="https://stan-haochen.github.io/">Hao Chen</a> · <a href="https://cshen.github.io/">Chunhua Shen</a></p>
+<p align="center"><a href="https://chuan-10.github.io/">Jin-Chuan Shi</a><sup>*</sup> · Yangjinhui Xu<sup>*</sup> · <a href="https://li-liyang.github.io/">Liyang Li</a> · <a href="https://z-mu-z.github.io/">Muzhi Zhu</a> · Jiadong Hong · Yue Hu · <a href="https://stan-haochen.github.io/">Hao Chen</a><sup>†</sup> · <a href="https://cshen.github.io/">Chunhua Shen</a><sup>†</sup></p>
 
 <p align="center">
   State Key Lab of CAD &amp; CG, Zhejiang University<br>
-  <sup>*</sup>Equal contribution
+  <sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding authors
 </p>
 
 <p align="center">
