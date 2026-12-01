@@ -1,216 +1,251 @@
-<!DOCTYPE html><html class="no-js" data-asset-root="_assets/" data-reading-style="paper" lang="en" data-presentation="classic" data-format="atlas" data-layout="continuous"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1" name="viewport">
-<meta content="ReDexT learns shared residual feedback for dexterous retargeting: execute new motions with frozen weights, then adapt for better tracking. Explore the paper, results and robot-hand demonstrations." name="description">
-<meta content="index,follow" name="robots">
-<meta content="no-referrer" name="referrer">
-<meta content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; font-src 'self' file: data:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy">
-<title>ReDexT: Learning a Generalizable Residual Policy for Dexterous Retargeting</title>
-<link href="assets/favicon.svg" rel="icon">
-<link href="_assets/site.css?v=a5a1ccb0d59c" rel="stylesheet">
-<link href="_assets/research.css?v=6d496bfe1676" rel="stylesheet">
-<script defer="" src="_assets/paper-results.js?v=6bc92d7ee480"></script>
-
-<script defer="" src="_assets/section-navigation.js?v=ebd9e5388b41"></script>
-<script defer="" src="_assets/runtime.js?v=82268510d5e5"></script>
-<script defer="" src="_assets/gallery-data.js?v=6a05fd29a42b"></script>
-<script defer="" src="_assets/video-controls.js?v=43e63cb44129"></script>
-<script defer="" src="_assets/hero-showcase.js?v=83d4daf40ed6"></script>
-<script defer="" src="_assets/comparison-gallery.js?v=1997c9e5c5cc"></script>
-<script defer="" src="_assets/comparison-errors.js?v=56512bc9926d"></script>
-<script defer="" src="_assets/comparison-errors-player.js?v=e0cc5aafcc46"></script>
-<link href="_assets/comparison-errors.css?v=66dca0da3d2e" rel="stylesheet">
-<link href="_assets/gallery-framing.css?v=c887ad95a72c" rel="stylesheet">
-<link href="_assets/layouts.css?v=1c063c4a54f2" rel="stylesheet">
-<link href="_assets/control-flow.css?v=b778aaa49eb4" rel="stylesheet">
-<link href="_assets/teaser-flow.css?v=6e691f0a7c54" rel="stylesheet">
-<link href="_assets/video-controls.css?v=8740c68d5fb8" rel="stylesheet">
-<link href="_assets/research-sections.css?v=794fff88bd10" rel="stylesheet">
-<link href="_assets/section-navigation.css?v=ca044480762d" rel="stylesheet">
-<meta content="website" property="og:type"><meta content="ReDexT: Learning a Generalizable Residual Policy for Dexterous Retargeting" property="og:title"><meta content="ReDexT learns shared residual feedback for dexterous retargeting: execute new motions with frozen weights, then adapt for better tracking. Explore the paper, results and robot-hand demonstrations." property="og:description"><link href="assets/project.css?v=c97dc2057ce3" rel="stylesheet"><script defer="" src="assets/project.js?v=faf6ce87f473"></script><meta content="Jin-Chuan Shi" name="citation_author"><meta content="Yangjinhui Xu" name="citation_author"><meta content="Liyang Li" name="citation_author"><meta content="Muzhi Zhu" name="citation_author"><meta content="Jiadong Hong" name="citation_author"><meta content="Yue Hu" name="citation_author"><meta content="Hao Chen" name="citation_author"><meta content="Chunhua Shen" name="citation_author"><meta content="ReDexT: Learning a Generalizable Residual Policy for Dexterous Retargeting" name="citation_title"><meta content="2026" name="citation_publication_date"></head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A shared residual policy for dexterous motion retargeting in simulation, trained with control augmentation and broader motion coverage.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting">
+  <meta property="og:description" content="A shared residual policy for dexterous motion retargeting in simulation, trained with control augmentation and broader motion coverage.">
+  <meta property="og:url" content="https://aim-uofa.github.io/ReDexT/">
+  <meta property="og:image" content="https://aim-uofa.github.io/ReDexT/assets/teaser.png">
+  <meta name="citation_title" content="ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting">
+  <meta name="citation_author" content="Jin-Chuan Shi">
+  <meta name="citation_author" content="Yangjinhui Xu">
+  <meta name="citation_author" content="Liyang Li">
+  <meta name="citation_author" content="Muzhi Zhu">
+  <meta name="citation_author" content="Jiadong Hong">
+  <meta name="citation_author" content="Yue Hu">
+  <meta name="citation_author" content="Hao Chen">
+  <meta name="citation_author" content="Chunhua Shen">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://aim-uofa.github.io/ReDexT/assets/paper.pdf">
+  <link rel="canonical" href="https://aim-uofa.github.io/ReDexT/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-data.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
 <body>
-<a class="skip-link" href="#challenge">Skip to the project story</a>
-<nav aria-label="Project navigation" class="contents project-nav"><div class="contents-inner"><a class="nav-brand" href="#top">ReDexT</a><a href="#method">Method</a><a href="#execution">Results</a><a href="#adaptation">Adaptation</a><a href="#embodiments">Five hands</a><a href="#citation">Citation</a><a class="nav-paper" href="assets/paper.pdf?v=febb44d1917a">Paper <span aria-hidden="true">↗</span></a></div></nav>
-<header class="hero project-hero" id="top"><div class="container">
-<p class="document-label">Dexterous manipulation · Shared residual learning</p>
-<h1><span class="system-name">ReDexT</span><span class="project-title">Learning a Generalizable Residual Policy<br class="wide-only"> for Dexterous Retargeting</span></h1><div class="project-authors" id="project-authors"><div class="project-author-list"><span><a href="https://chuan-10.github.io/">Jin-Chuan Shi</a><sup>*</sup></span><span>Yangjinhui Xu<sup>*</sup></span><span><a href="https://li-liyang.github.io/">Liyang Li</a></span><span><a href="https://z-mu-z.github.io/">Muzhi Zhu</a></span><span>Jiadong Hong</span><span>Yue Hu</span><span><a href="https://stan-haochen.github.io/">Hao Chen</a></span><span><a href="https://cshen.github.io/">Chunhua Shen</a></span></div><p class="project-affiliations">State Key Lab of CAD &amp; CG, Zhejiang University</p><p class="project-author-notes">* Equal contribution</p></div>
-<p class="hero-purpose">Execute new motions with one frozen policy. Adapt once for a whole collection.</p><div class="project-actions"><a class="project-button primary" href="assets/paper.pdf?v=febb44d1917a"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 2h6l4 4v12H4V2h2m8 0v5h5M7 11h6M7 14h6"></path></svg>Read the paper</a><a class="project-button" href="https://github.com/aim-uofa/ReDexT">Code <span aria-hidden="true">↗</span></a><a class="project-button" href="#recordings"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 4 9 6-9 6z"></path></svg>Explore the videos</a><a class="project-button text-button" href="#citation">Cite this work <span aria-hidden="true">↘</span></a></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="shell">
+    <header class="project-header" id="top">
+      <h1>ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting</h1>
+      <ul class="paper-authors" aria-label="Authors">
+        <li><a href="https://chuan-10.github.io/">Jin-Chuan Shi</a><sup aria-label="equal contribution">*</sup></li>
+        <li>Yangjinhui Xu<sup aria-label="equal contribution">*</sup></li>
+        <li><a href="https://li-liyang.github.io/">Liyang Li</a></li>
+        <li><a href="https://z-mu-z.github.io/">Muzhi Zhu</a></li>
+        <li>Jiadong Hong</li>
+        <li>Yue Hu</li>
+        <li><a href="https://stan-haochen.github.io/">Hao Chen</a></li>
+        <li><a href="https://cshen.github.io/">Chunhua Shen</a></li>
+      </ul>
+      <p class="paper-affiliation">State Key Lab of CAD &amp; CG, Zhejiang University</p>
+      <p class="equal-contribution">* Equal contribution</p>
+      <div class="paper-links">
+        <a class="paper-primary" href="assets/paper.pdf">Paper PDF</a>
+        <a href="https://github.com/aim-uofa/ReDexT">GitHub</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </header>
+    <nav class="contents" aria-label="Project sections">
+      <a href="#overview">Overview</a>
+      <a href="#comparison">Baselines</a>
+      <a href="#training">Training</a>
+      <a href="#adaptation">Adaptation</a>
+      <a href="#hands">Hands</a>
+      <a href="#protocol">Metrics</a>
+    </nav>
 
-</div></header><div class="project-introduction"><section aria-label="Shared residual policy in action" class="project-overview" id="project-overview"><figure aria-label="Shared residual feedback and per-trajectory fitting" class="hero-visual policy-showcase teaser-flow has-fitting-preview has-reuse-preview" data-playing="false" data-loading="true" data-reference="20201022-subject-10_20201022_111233" data-pair="1" data-reuse-mode="columns" data-all-methods="true" id="hero-policy-showcase"><div aria-label="Synchronized method comparison playback" class="showcase-controls" role="group">
-<div class="showcase-pagination"><button disabled aria-label="Previous trajectory" id="hero-prev" type="button">←</button><output aria-label="Current trajectory" id="hero-pair-counter">1 / 5</output><button disabled aria-label="Next trajectory" id="hero-next" type="button">Next trajectory →</button><button disabled id="hero-restart" type="button">Restart</button><button disabled aria-pressed="true" id="hero-video-toggle" type="button">Pause</button><label class="hero-auto"><input checked="" id="hero-auto-next" type="checkbox" disabled>Auto next</label></div>
-<a href="#comparison-videos" id="hero-open-comparison">Compare this trajectory ↓</a>
-</div>
-<section id="reuse-preview-panel" class="reuse-preview-panel"><div class="reuse-panel-heading"><div><h2>Shared feedback across trajectories</h2><p>ReDexT keeps one policy fixed. Each baseline fits the new trajectory.</p></div></div><div class="all-method-input"><span>Input</span><strong>Reference trajectory · Seq <span data-reuse-ref="0">01</span></strong><span>Object, wrist and fingertip motion</span></div><svg class="all-method-branches" viewBox="0 0 976 28" preserveAspectRatio="none" aria-hidden="true"><path d="M488 0V10 M116 26V10H860V26 M364 26V10 M612 26V10"/><path d="M112 22L116 26L120 22 M360 22L364 26L368 22 M608 22L612 26L616 22 M856 22L860 26L864 22"/></svg><div class="all-method-columns"><div class="all-method-column column-ours" data-comparison-method="redext"><div class="reuse-method"><h3>ReDexT</h3><p>No target updates</p></div><div class="persistent-policy column-policy" id="reuse-shared-policy" data-policy-id="frozen-r5"><span class="reuse-math">π<sub>θ</sub></span><div><strong>Shared residual policy</strong><span>Same frozen weights</span></div><div class="reported-time" data-time-method="default" aria-describedby="reuse-time-note"><span>Processing time*</span><strong>0.8 <span>min/traj</span></strong></div></div><span class="column-arrow" aria-hidden="true">↓</span><div class="solution-token">IK + residual<span>Uses execution feedback</span></div><div class="reuse-video preview-case" data-preview-offset="0"><div class="flow-window"><video class="hero-video" data-hero-method="redext" data-hero-offset="0" width="600" height="882" muted playsinline preload="metadata" aria-label="ReDexT recording" src="_assets/media/comparisons/009/redext.mp4?v=9e1901a8163b"></video><span class="preview-clip-ended" hidden>Clip ended</span></div><p>Frozen execution</p></div></div><div class="all-method-column column-baseline" data-comparison-method="spider"><div class="reuse-method"><h3>SPIDER</h3><p>Fit each trajectory</p></div><div class="repeat-fit switch-fit"><div class="refit-heading"><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg><strong>Refit for Seq <span data-reuse-ref="0">01</span></strong></div><div class="fit-iteration" aria-label="Repeated simulation and parameter updates for this trajectory"><span>Simulate</span><svg viewBox="0 0 44 34" aria-hidden="true"><path class="fit-cycle-wire" d="M3 10H39 M34 5L39 10L34 15 M41 24H5 M10 19L5 24L10 29"/><path class="fit-cycle-signal" d="M3 10H39 M41 24H5"/></svg><span>Update controls</span></div><div class="reported-time" data-time-method="spider" aria-describedby="reuse-time-note"><span>Processing time*</span><strong>1.2 <span>min/traj</span></strong></div></div><span class="column-arrow" aria-hidden="true">↓</span><div class="solution-token fitted-solution"><strong class="solution-identity">u<sub><span data-reuse-ref="0">01</span></sub><sup>∗</sup></strong><span>Fitted controls</span><span>For Seq <span data-reuse-ref="0">01</span></span></div><div class="reuse-video preview-case" data-preview-offset="0"><div class="flow-window"><video class="hero-video" data-hero-method="spider" data-hero-offset="0" width="600" height="882" muted playsinline preload="metadata" aria-label="SPIDER recording" src="_assets/media/comparisons/009/spider.mp4?v=10bb8f105572"></video><span class="preview-clip-ended" hidden>Clip ended</span></div><p>Execution after fitting</p></div></div><div class="all-method-column column-baseline" data-comparison-method="chord"><div class="reuse-method"><h3>CHORD</h3><p>Fit each trajectory</p></div><div class="repeat-fit switch-fit"><div class="refit-heading"><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg><strong>Refit for Seq <span data-reuse-ref="0">01</span></strong></div><div class="fit-iteration" aria-label="Repeated simulation and parameter updates for this trajectory"><span>Simulate</span><svg viewBox="0 0 44 34" aria-hidden="true"><path class="fit-cycle-wire" d="M3 10H39 M34 5L39 10L34 15 M41 24H5 M10 19L5 24L10 29"/><path class="fit-cycle-signal" d="M3 10H39 M41 24H5"/></svg><span>Update policy</span></div><div class="reported-time" data-time-method="chord" aria-describedby="reuse-time-note"><span>Processing time*</span><strong>840.7 <span>min/traj</span></strong></div></div><span class="column-arrow" aria-hidden="true">↓</span><div class="solution-token fitted-solution"><strong class="solution-identity">π<sub><span data-reuse-ref="0">01</span></sub><sup>∗</sup></strong><span>Trained policy</span><span>For Seq <span data-reuse-ref="0">01</span></span></div><div class="reuse-video preview-case" data-preview-offset="0"><div class="flow-window"><video class="hero-video" data-hero-method="chord" data-hero-offset="0" width="600" height="882" muted playsinline preload="metadata" aria-label="CHORD recording" src="_assets/media/comparisons/009/chord.mp4?v=60000fc4a993"></video><span class="preview-clip-ended" hidden>Clip ended</span></div><p>Execution after fitting</p></div></div><div class="all-method-column column-baseline" data-comparison-method="dexmachina"><div class="reuse-method"><h3>DexMachina</h3><p>Fit each trajectory</p></div><div class="repeat-fit switch-fit"><div class="refit-heading"><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg><strong>Refit for Seq <span data-reuse-ref="0">01</span></strong></div><div class="fit-iteration" aria-label="Repeated simulation and parameter updates for this trajectory"><span>Simulate</span><svg viewBox="0 0 44 34" aria-hidden="true"><path class="fit-cycle-wire" d="M3 10H39 M34 5L39 10L34 15 M41 24H5 M10 19L5 24L10 29"/><path class="fit-cycle-signal" d="M3 10H39 M41 24H5"/></svg><span>Update policy</span></div><div class="reported-time" data-time-method="dexmachina" aria-describedby="reuse-time-note"><span>Processing time*</span><strong>2,653.2 <span>min/traj</span></strong></div></div><span class="column-arrow" aria-hidden="true">↓</span><div class="solution-token fitted-solution"><strong class="solution-identity">π<sub><span data-reuse-ref="0">01</span></sub><sup>∗</sup></strong><span>Trained policy</span><span>For Seq <span data-reuse-ref="0">01</span></span></div><div class="reuse-video preview-case" data-preview-offset="0"><div class="flow-window"><video class="hero-video" data-hero-method="dexmachina" data-hero-offset="0" width="600" height="882" muted playsinline preload="metadata" aria-label="DexMachina recording" src="_assets/media/comparisons/009/dexmachina.mp4?v=b594cc5e7f04"></video><span class="preview-clip-ended" hidden>Clip ended</span></div><p>Execution after fitting</p></div></div></div><div class="fitting-runs" aria-label="Each trajectory requires its own fitting run"><span>Separate baseline fits</span><div class="fitting-run-list"><button type="button" class="fitting-run" data-fit-run="0" disabled aria-current="true" aria-label="Show sequence 1 and its separate fitting run, currently shown"><span>Seq 01</span><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg></button><button type="button" class="fitting-run" data-fit-run="1" disabled aria-current="false" aria-label="Show sequence 2 and its separate fitting run"><span>Seq 02</span><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg></button><button type="button" class="fitting-run" data-fit-run="2" disabled aria-current="false" aria-label="Show sequence 3 and its separate fitting run"><span>Seq 03</span><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg></button><button type="button" class="fitting-run" data-fit-run="3" disabled aria-current="false" aria-label="Show sequence 4 and its separate fitting run"><span>Seq 04</span><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg></button><button type="button" class="fitting-run" data-fit-run="4" disabled aria-current="false" aria-label="Show sequence 5 and its separate fitting run"><span>Seq 05</span><svg class="refit-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6A8 8 0 1 0 20 16 M19 2V7H14"/></svg></button></div></div><p class="reuse-time-note" id="reuse-time-note">* Mean minutes per trajectory for initialization, target fitting and rollout. Offline IK and upstream training are excluded. Training uses H200 GPUs and evaluation uses RTX 4090 GPUs; workflows and concurrency differ.</p><p class="reuse-disclosure">The animation illustrates fitting; videos show the resulting executions.</p></section><figcaption>One pretrained policy, with offline IK for each trajectory. <a href="assets/paper.pdf?v=febb44d1917a">Method and evaluation details</a><span id="hero-status" role="status" hidden></span></figcaption></figure></section><details class="project-abstract" id="abstract"><summary>Full abstract</summary><p>Dexterous retargeting often requires fitting robot controls to each human hand–object motion, making large collections expensive to process. Offline inverse kinematics provides inexpensive nominal controls, but cannot correct errors caused by contact and object dynamics. We present ReDexT, a two-stage reinforcement-learning framework that learns one residual policy to execute new trajectories from inverse-kinematics commands. The key is to learn reusable feedback by varying both the commands the policy corrects and the motions it practices. We first perturb successful source commands while keeping their motion targets fixed, so the policy learns to correct varied execution errors. Rollout-guided training then broadens trajectory coverage through fresh on-policy learning, without treating rollout actions as imitation labels. Once trained, the shared policy executes new trajectories with frozen weights and supports optional local or shared adaptation for better tracking. On new trajectories screened for initial stability in single-hand simulation, frozen ReDexT achieves higher success and shorter processing times than the evaluated per-trajectory methods. Shared adaptation further raises success from 55.08% to 80.08% across 256 test trajectories. Controlled ablations show that sustained control perturbations and broader trajectory coverage improve frozen generalization. The training recipe extends to four additional robot hands, each with a separately trained policy.</p></details></div>
-<main><noscript><p class="notice">Interactive figures require JavaScript. The complete results are available in the <a href="assets/paper.pdf?v=febb44d1917a">paper</a>.</p></noscript><section class="story-challenge" id="challenge"><div class="project-section-label">The challenge</div><h2>Human motion gives us a target.<br>Contact makes execution hard.</h2><div class="challenge-copy"><p>Inverse kinematics can map a human hand–object motion to a robot hand, but the resulting commands cannot react when the object moves or contact changes. Fitting a controller for each motion can improve execution, at a substantial cost across a large collection.</p><p>Our goal is to learn the feedback once and reuse it across new motions. ReDexT shares a residual policy across trajectories, while retaining each trajectory’s inexpensive IK commands.</p></div></section><section class="narrative-chapter" id="method" aria-labelledby="method-title"><header class="chapter-heading"><div class="chapter-index"><span>Method</span></div><div class="chapter-message"><h2 id="method-title">One residual policy, many motions</h2><p>ReDexT adds state-dependent corrections to IK commands. The policy sees the execution state and upcoming motion, so it can respond to contact and tracking errors while keeping its weights fixed across trajectories.</p></div></header><div class="chapter-body"><div class="method-principles"><article><span>01 / Vary the controls</span><h3>Learn to correct errors</h3><p>Perturb successful source commands while keeping the desired motion fixed. This teaches feedback beyond a single nominal control sequence.</p></article><article><span>02 / Broaden the motions</span><h3>Expand through execution</h3><p>Use policy rollouts to expand the training set, then continue on-policy learning around the original IK commands.</p></article><article><span>03 / Reuse the policy</span><h3>Execute with frozen weights</h3><p>Compute IK for a new motion and add the policy’s residual corrections. No target-specific weight updates are required.</p></article></div><figure class="pipeline-walkthrough" id="pipeline-walkthrough">
-<div class="pipeline-toolbar"><strong>Training and execution</strong><button aria-controls="pipeline-svg" aria-pressed="true" hidden="" id="pipeline-toggle" type="button">Pause animation</button></div>
-<div class="pipeline-stage-note"><strong id="pipeline-phase">The complete workflow</strong><p id="pipeline-explanation">Bootstrap → expand → execute</p></div>
-<div aria-label="Method flow diagram; scroll horizontally on a narrow screen" class="pipeline-scroll" role="region" tabindex="0">
-<svg aria-labelledby="pf-title pf-description" height="728" id="pipeline-svg" role="img" viewBox="0 0 1120 728" width="1120" xmlns="http://www.w3.org/2000/svg">
-<title id="pf-title">ReDexT: source-control bootstrap, rollout-guided task expansion, and shared residual control</title>
-<desc id="pf-description">Successful SPIDER controls are perturbed for online PPO bootstrap. The policy then evaluates candidates with clean IK; seeds, current successes and up to 64 lowest-error failures define the next task set. Failure error is normalized by the success thresholds. Fresh rollouts and PPO use original IK controls with inherited noise. Solid arrows carry data; dashed blue arrows carry policy updates. Every rollout uses the same feedback controller. Deployment freezes the policy and disables noise and observation delay. Animation is a schematic, not experimental data.</desc>
-<defs><marker id="pf-arrow" markerHeight="5.5" markerWidth="5.5" orient="auto-start-reverse" refX="7" refY="4" viewBox="0 0 8 8"><path d="M0 0L8 4L0 8Z" fill="#7e8587"></path></marker><marker id="pf-arrow-blue" markerHeight="5.5" markerWidth="5.5" orient="auto" refX="7" refY="4" viewBox="0 0 8 8"><path d="M0 0L8 4L0 8Z" fill="#426982"></path></marker></defs>
-<path class="pf-rule" d="M22 216H1098 M22 466H1098"></path>
-<text class="pf-heading" text-anchor="start" x="22" y="34">a  Source-control bootstrap</text>
-<text class="pf-heading" text-anchor="start" x="22" y="248">b  Rollout-guided IK training</text>
-<text class="pf-heading" text-anchor="start" x="22" y="486">c  Shared residual controller</text>
-<path class="pf-edge" d="M198 124 H239" data-pipe-edge="source-noise" id="pf-edge-source-noise" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M425 124 H483" data-pipe-edge="noise-boot" id="pf-edge-noise-boot" marker-end="url(#pf-arrow)"></path>
-<text class="pf-math" text-anchor="middle" x="454" y="111">b̂<tspan baseline-shift="sub" font-size="12">i,t</tspan></text>
-<path class="pf-edge" d="M657 124 H736" data-pipe-edge="boot-ppo" id="pf-edge-boot-ppo" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge pf-weights" d="M806 155 V181 Q806 192 795 192 H581 Q570 192 570 181 V163" data-pipe-edge="ppo-boot" id="pf-edge-ppo-boot" marker-end="url(#pf-arrow-blue)"></path>
-<text class="pf-edge-label" text-anchor="middle" x="696" y="181">update weights</text>
-<path class="pf-edge pf-weights" d="M876 124 H939" data-pipe-edge="ppo-theta0" id="pf-edge-ppo-theta0" marker-end="url(#pf-arrow-blue)"></path>
-<path class="pf-edge pf-weights" d="M1010 163 V260 Q1010 272 998 272 H344 Q332 272 332 284 V300" data-pipe-edge="initialize" id="pf-edge-initialize" marker-end="url(#pf-arrow-blue)"></path>
-<text class="pf-edge-label" text-anchor="middle" x="862" y="260">initialize expansion</text>
-<path class="pf-edge pf-weights" d="M806 272 V292" data-pipe-edge="initialize-learn" id="pf-edge-initialize-learn" marker-end="url(#pf-arrow-blue)"></path>
-<path class="pf-edge" d="M198 342 H239" data-pipe-edge="candidates-evaluate" id="pf-edge-candidates-evaluate" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M425 342 H466" data-pipe-edge="evaluate-select" id="pf-edge-evaluate-select" marker-end="url(#pf-arrow)"></path>
-<text class="pf-edge-label" text-anchor="middle" x="445" y="329">score</text>
-<path class="pf-edge" d="M674 342 H711" data-pipe-edge="select-learn" id="pf-edge-select-learn" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge pf-weights" d="M901 342 H939" data-pipe-edge="learn-thetak" id="pf-edge-learn-thetak" marker-end="url(#pf-arrow-blue)"></path>
-<path class="pf-edge pf-weights" d="M1010 381 V420 Q1010 434 996 434 H346 Q332 434 332 420 V384" data-pipe-edge="round-loop" id="pf-edge-round-loop" marker-end="url(#pf-arrow-blue)"></path>
-<text class="pf-edge-label" text-anchor="middle" x="668" y="422">warm start the next round</text>
-<path class="pf-edge pf-weights" d="M806 434 V392" data-pipe-edge="warm-learn" id="pf-edge-warm-learn" marker-end="url(#pf-arrow-blue)"></path>
-<path class="pf-edge" d="M198 570 H220 V624 H254" data-pipe-edge="nominal-observation" id="pf-edge-nominal-observation" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M198 570 H220 V542 Q220 532 230 532 H805 Q815 532 815 542 V603" data-pipe-edge="nominal-sum" id="pf-edge-nominal-sum" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M198 664 H220 V642 H254" data-pipe-edge="reference-observation" id="pf-edge-reference-observation" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M410 624 H454" data-pipe-edge="observation-policy" id="pf-edge-observation-policy" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M626 624 H655" data-pipe-edge="policy-scale" id="pf-edge-policy-scale" marker-end="url(#pf-arrow)"></path>
-<text class="pf-math" text-anchor="middle" x="640" y="610">a<tspan baseline-shift="sub" font-size="12">t</tspan></text>
-<path class="pf-edge" d="M775 624 H794" data-pipe-edge="scale-sum" id="pf-edge-scale-sum" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M836 624 H851" data-pipe-edge="sum-clip" id="pf-edge-sum-clip" marker-end="url(#pf-arrow)"></path>
-<path class="pf-edge" d="M939 624 H982" data-pipe-edge="clip-physics" id="pf-edge-clip-physics" marker-end="url(#pf-arrow)"></path>
-<text class="pf-math" text-anchor="middle" x="960" y="610">u<tspan baseline-shift="sub" font-size="12">t</tspan></text>
-<path class="pf-edge" d="M1040 662 V692 Q1040 704 1028 704 H344 Q332 704 332 692 V662" data-pipe-edge="physics-observation" id="pf-edge-physics-observation" marker-end="url(#pf-arrow)"></path>
-<text class="pf-edge-label" text-anchor="middle" x="700" y="693">simulator state</text>
-<g class="pf-node pf-input" data-pipe-node="source" id="pf-node-source">
-<rect class="pf-node-box" height="78" rx="7" width="176" x="22" y="85"></rect>
-<text class="pf-label" text-anchor="middle" x="110" y="118">SPIDER seeds</text>
-<text class="pf-math" text-anchor="middle" x="110" y="144">b<tspan baseline-shift="sub" font-size="12">i</tspan><tspan baseline-shift="super" font-size="12">src</tspan></text>
-</g>
-<g class="pf-node pf-noise" data-pipe-node="noise" id="pf-node-noise">
-<rect class="pf-node-box" height="106" rx="7" width="186" x="239" y="71"></rect>
-<text class="pf-label" text-anchor="middle" x="332" y="97">Noise curriculum</text>
-<g transform="translate(262 119)"><path d="M0 10 C12 -6 18 -8 30 3S49 27 61 12S80 -1 92 8S118 20 140 1" fill="none" stroke="#98a0a4" stroke-width="2"></path><path d="M0 10 C12 -6 18 -8 30 3S49 27 61 12S80 -1 92 8S118 20 140 1" fill="none" id="pf-noise-trace" stroke="#bc652d" stroke-width="2.2"></path></g>
-<text class="pf-sub" text-anchor="middle" x="332" y="163">adaptive control noise</text>
-</g>
-<g class="pf-node pf-policy" data-pipe-node="boot" id="pf-node-boot">
-<rect class="pf-node-box" height="78" rx="7" width="174" x="483" y="85"></rect>
-<text class="pf-label" text-anchor="middle" x="570" y="120">Shared rollout (c)</text>
-<text class="pf-sub" text-anchor="middle" x="570" y="142">sampled actions</text>
-</g>
-<g class="pf-node pf-update" data-pipe-node="ppo" id="pf-node-ppo">
-<rect class="pf-node-box" height="62" rx="7" width="140" x="736" y="93"></rect>
-<text class="pf-label" text-anchor="middle" x="806" y="130">PPO update</text>
-</g>
-<g class="pf-node pf-weights-node" data-pipe-node="theta0" id="pf-node-theta0">
-<rect class="pf-node-box" height="78" rx="7" width="142" x="939" y="85"></rect>
-<text class="pf-label" text-anchor="middle" x="1010" y="118">Initial policy</text>
-<text class="pf-math" text-anchor="middle" x="1010" y="144">θ<tspan baseline-shift="sub" font-size="12">0</tspan></text>
-</g>
-<g class="pf-node pf-input" data-pipe-node="candidates" id="pf-node-candidates">
-<rect class="pf-node-box" height="84" rx="7" width="176" x="22" y="300"></rect>
-<text class="pf-label" text-anchor="middle" x="110" y="336">Candidate tasks</text>
-<text class="pf-math" text-anchor="middle" x="110" y="362">b<tspan baseline-shift="sub" font-size="12">i</tspan><tspan baseline-shift="super" font-size="12">IK</tspan></text>
-</g>
-<g class="pf-node pf-policy" data-pipe-node="evaluate" id="pf-node-evaluate">
-<rect class="pf-node-box" height="84" rx="7" width="186" x="239" y="300"></rect>
-<text class="pf-label" text-anchor="middle" x="332" y="338">Shared rollout (c)</text>
-<text class="pf-sub" text-anchor="middle" x="332" y="360">clean IK, mean action</text>
-</g>
-<g class="pf-node pf-selection" data-pipe-node="select" id="pf-node-select">
-<rect class="pf-node-box" height="106" rx="7" width="208" x="466" y="289"></rect>
-<text class="pf-label" text-anchor="middle" x="570" y="328">Next tasks</text>
-<text class="pf-sub" text-anchor="middle" x="570" y="350">seeds + current successes</text>
-<text class="pf-sub" text-anchor="middle" x="570" y="370">+ lowest-error failures</text>
-</g>
-<g class="pf-node pf-update" data-pipe-node="learn" id="pf-node-learn">
-<rect class="pf-node-box" height="100" rx="7" width="190" x="711" y="292"></rect>
-<text class="pf-label" text-anchor="middle" x="806" y="327">Fresh rollouts</text>
-<text class="pf-label" text-anchor="middle" x="806" y="349">+ PPO</text>
-<text class="pf-sub" text-anchor="middle" x="806" y="371">original IK + noise</text>
-</g>
-<g class="pf-node pf-weights-node" data-pipe-node="thetak" id="pf-node-thetak">
-<rect class="pf-node-box" height="78" rx="7" width="142" x="939" y="303"></rect>
-<text class="pf-label" text-anchor="middle" x="1010" y="336">Updated policy</text>
-<text class="pf-math" text-anchor="middle" x="1010" y="362">θ<tspan baseline-shift="sub" font-size="12">k+1</tspan></text>
-</g>
-<g class="pf-node pf-input" data-pipe-node="nominal" id="pf-node-nominal">
-<rect class="pf-node-box" height="70" rx="7" width="176" x="22" y="535"></rect>
-<text class="pf-label" text-anchor="middle" x="110" y="564">Active nominal</text>
-<text class="pf-math" text-anchor="middle" x="110" y="590">b̂<tspan baseline-shift="sub" font-size="12">i,t</tspan></text>
-</g>
-<g class="pf-node pf-input" data-pipe-node="reference" id="pf-node-reference">
-<rect class="pf-node-box" height="70" rx="7" width="176" x="22" y="629"></rect>
-<text class="pf-label" text-anchor="middle" x="110" y="658">Reference</text>
-<text class="pf-math" text-anchor="middle" x="110" y="684">τ<tspan baseline-shift="sub" font-size="12">i</tspan></text>
-</g>
-<g class="pf-node pf-input" data-pipe-node="observation" id="pf-node-observation">
-<rect class="pf-node-box" height="76" rx="7" width="156" x="254" y="586"></rect>
-<text class="pf-label" text-anchor="middle" x="332" y="618">Observation</text>
-<text class="pf-math" text-anchor="middle" x="332" y="644">o<tspan baseline-shift="super" font-size="12">π</tspan><tspan baseline-shift="sub" font-size="12">i,t</tspan></text>
-</g>
-<g class="pf-node pf-policy" data-pipe-node="policy" id="pf-node-policy">
-<rect class="pf-node-box" height="82" rx="7" width="172" x="454" y="583"></rect>
-<text class="pf-label" text-anchor="middle" x="540" y="618">Residual policy</text>
-<text class="pf-math" text-anchor="middle" x="540" y="644">π<tspan baseline-shift="sub" font-size="12">θ</tspan></text>
-</g>
-<g class="pf-node pf-operation" data-pipe-node="scale" id="pf-node-scale">
-<rect class="pf-node-box" height="60" rx="7" width="120" x="655" y="594"></rect>
-<text class="pf-label" text-anchor="middle" x="715" y="630">Bound + scale</text>
-</g>
-<g class="pf-node pf-operation" data-pipe-node="sum" id="pf-node-sum">
-<circle class="pf-node-box" cx="815" cy="624" r="21"></circle>
-<text class="pf-math" text-anchor="middle" x="815" y="630">+</text>
-</g>
-<g class="pf-node pf-operation" data-pipe-node="clip" id="pf-node-clip">
-<rect class="pf-node-box" height="56" rx="7" width="88" x="851" y="596"></rect>
-<text class="pf-label" text-anchor="middle" x="895" y="630">Clip</text>
-</g>
-<g class="pf-node pf-input" data-pipe-node="physics" id="pf-node-physics">
-<rect class="pf-node-box" height="76" rx="7" width="116" x="982" y="586"></rect>
-<text class="pf-label" text-anchor="middle" x="1040" y="630">Physics</text>
-</g>
-<circle cx="220" cy="570" fill="#6b7476" r="3.2"></circle>
-<circle cx="806" cy="272" fill="#7290a2" r="2.8"></circle><circle cx="806" cy="434" fill="#7290a2" r="2.8"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-source-noise" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-noise-boot" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-boot-ppo" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-ppo-boot" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-ppo-theta0" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-initialize" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-initialize-learn" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-candidates-evaluate" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-evaluate-select" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-select-learn" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-learn-thetak" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-round-loop" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot pf-weight-dot" id="pf-dot-warm-learn" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-nominal-observation" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-nominal-sum" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-reference-observation" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-observation-policy" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-policy-scale" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-scale-sum" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-sum-clip" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-clip-physics" r="3.8" visibility="hidden"></circle>
-<circle aria-hidden="true" class="pf-dot" id="pf-dot-physics-observation" r="3.8" visibility="hidden"></circle>
-</svg>
-</div>
-<p class="pipeline-small-hint">Scroll to explore the diagram →</p>
-<p class="pipeline-mode" id="pipeline-mode">One shared policy corrects the nominal controls at each step.</p>
-<figcaption><span class="pipeline-key"></span>Data and control <span class="pipeline-key weights"></span>Policy updates. Schematic animation.</figcaption>
-</figure><article class="key-evidence" id="control-perturbation-evidence"><div class="study-heading"><h3>Learn feedback that survives a change in controls</h3><p>In controlled training runs, perturbing SPIDER source commands reduces the success-rate drop when switching to IK from <strong>27.60 to 1.04 percentage points</strong>. Perturbations also improve generalization when the policy is trained directly on IK, so their benefit extends beyond switching control sources.</p></div><figure class="compact-evidence-figure"><div class="compact-table-wrap"><table class="compact-evidence-table control-evidence-table" data-model-scope="controlled-ablation-suite"><thead><tr><th scope="col">Metric</th><th scope="col">Control noise</th><th scope="col">Source controls</th><th scope="col">IK controls</th><th scope="col">Drop (pp)</th></tr></thead><tbody><tr class="noise-disabled"><th scope="row">SR</th><td>Off</td><td>88.54</td><td>60.94</td><td>27.60</td></tr><tr class="noise-enabled"><th scope="row">SR</th><td>On</td><td>92.71</td><td>91.67</td><td>1.04</td></tr><tr class="noise-disabled"><th scope="row">HCR</th><td>Off</td><td>72.40</td><td>35.94</td><td>36.46</td></tr><tr class="noise-enabled"><th scope="row">HCR</th><td>On</td><td>89.58</td><td>86.46</td><td>3.13</td></tr></tbody></table></div><figcaption>Control-switch ablation on 192 seed trajectories from the paper’s independently retrained controlled suite, using the default control scales. SR is mean-error success; HCR is horizon completion. Rates are percentages.</figcaption></figure></article><p class="story-conclusion">Sustained control perturbations and broader trajectory coverage drive most of the improvement in frozen generalization; source controls and candidate selection contribute smaller gains. The <a href="assets/paper.pdf?v=febb44d1917a">paper</a> reports the controlled comparisons and results by dataset and object familiarity.</p></div></section><section class="narrative-chapter" id="execution" aria-labelledby="execution-title"><header class="chapter-heading"><div class="chapter-index"><span>Results</span></div><div class="chapter-message"><h2 id="execution-title">Execute new trajectories without refitting</h2><p>Once trained, ReDexT uses the same frozen weights for every new motion. It achieves higher success than the evaluated per-trajectory methods, with less processing time per new trajectory.</p></div></header><div class="chapter-body"><div class="story-recordings" id="recordings"><article class="narrative-study" id="comparison-videos"><div class="study-heading"><h3>Watch the same motions under different methods</h3><p>Select a motion to compare frozen ReDexT with the IK reference and trajectory-specific methods. The videos share a common clock; click a video to enlarge it.</p></div><div aria-label="Method comparison player" class="comparison-gallery" data-gallery="comparisons" data-reference="20201022-subject-10_20201022_111233" data-view="all" id="comparisons-gallery" tabindex="0"><div class="gallery-toolbar"><div class="gallery-selector"><label for="comparisons-reference">Trajectory</label><select data-control="reference" id="comparisons-reference"><option value="20034@0">Example 1 — OAKINK2</option><option value="20200709-subject-01_20200709_144313">Example 2 — DexYCB</option><option value="20200813-subject-02_20200813_150535">Example 3 — DexYCB</option><option value="20200813-subject-02_20200813_150640">Example 4 — DexYCB</option><option value="20200820-subject-03_20200820_141550">Example 5 — DexYCB</option><option value="20200908-subject-05_20200908_143353">Example 6 — DexYCB</option><option value="20200928-subject-07_20200928_145724">Example 7 — DexYCB</option><option value="20201002-subject-08_20201002_105409">Example 8 — DexYCB</option><option selected="" value="20201022-subject-10_20201022_111233">Example 9 — DexYCB</option><option value="20201022-subject-10_20201022_112409">Example 10 — DexYCB</option><option value="3b1e6@3">Example 11 — OAKINK2</option><option value="67132@2">Example 12 — OAKINK2</option></select><button aria-label="Previous method comparison" data-control="prev" type="button">←</button><button aria-label="Next method comparison" data-control="next" type="button">→</button></div><div class="gallery-view-tools"><label>View<select aria-label="Method comparison layout" data-control="view"><option value="all">All five</option><option value="focus">Focused comparison</option></select></label><label data-compare-label="">Compare with<select aria-label="Method comparison focus" data-control="compare"><option value="spider">SPIDER</option><option value="chord">CHORD</option><option value="dexmachina">DexMachina</option></select></label></div></div><div class="gallery-case-heading"><span data-control="case-label">20201022-subject-10_20201022_111233</span><span data-control="count">9 / 12 examples</span></div><div class="gallery-playback"><button aria-pressed="true" data-control="play" type="button">Pause all</button><button data-control="restart" type="button">Restart</button><label class="gallery-timeline">Time<input aria-label="Method comparison video time" data-control="time" max="1.7" min="0" step="0.033333" type="range" value="0"></label><output data-control="clock">0.00 s</output><select aria-label="Method comparison playback speed" data-control="speed"><option value="0.5">0.5×</option><option selected="" value="1">1×</option><option value="2">2×</option></select></div><div class="comparison-video-grid"><figure class="gallery-panel" data-method="ik"><h4><button aria-label="Enlarge IK reference video" class="gallery-enlarge" data-enlarge="ik" type="button">IK reference<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="IK reference video" autoplay="" controls="" data-method="ik" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/comparisons/009/ik.mp4?v=d7beca8ca16b" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel gallery-ours" data-method="redext"><h4><button aria-label="Enlarge ReDexT video" class="gallery-enlarge" data-enlarge="redext" type="button">ReDexT<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="ReDexT video" autoplay="" controls="" data-method="redext" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/comparisons/009/redext.mp4?v=9e1901a8163b" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="spider"><h4><button aria-label="Enlarge SPIDER video" class="gallery-enlarge" data-enlarge="spider" type="button">SPIDER<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="SPIDER video" autoplay="" controls="" data-method="spider" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/comparisons/009/spider.mp4?v=10bb8f105572" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="chord"><h4><button aria-label="Enlarge CHORD video" class="gallery-enlarge" data-enlarge="chord" type="button">CHORD<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="CHORD video" autoplay="" controls="" data-method="chord" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/comparisons/009/chord.mp4?v=60000fc4a993" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="dexmachina"><h4><button aria-label="Enlarge DexMachina video" class="gallery-enlarge" data-enlarge="dexmachina" type="button">DexMachina<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="DexMachina video" autoplay="" controls="" data-method="dexmachina" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/comparisons/009/dexmachina.mp4?v=b594cc5e7f04" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure></div><div class="gallery-secondary-controls"><label class="gallery-advance"><input data-control="advance" type="checkbox">Auto-next trajectory</label><details class="playback-help"><summary>Playback help</summary><p>Click a video to enlarge. Focus the player, then use Space to play/pause, ←/→ for 1/30 s, Shift + ←/→ for 1 s, and Home to restart. All methods share the IK comparison timestamps.</p></details><p class="gallery-status" data-control="status" role="status">Loading videos…</p></div></div><p class="gallery-caption">ReDexT videos use frozen weights. The IK reference is a kinematic visualization; IK-only in the quantitative results is a physical rollout.</p><div id="comparison-error-evidence"></div></article></div><article class="narrative-study" id="external-results"><div class="study-heading"><h3>Higher success on new motions</h3><p>On the fixed <strong>32-trajectory comparison subset</strong>, frozen ReDexT reaches <strong>50.00% success</strong>, compared with <strong>37.50%</strong> for SPIDER. Expensive per-trajectory baselines are evaluated on this smaller subset.</p></div><figure class="result-figure"><div aria-label="External methods on the fixed 32-trajectory subset" class="interactive-chart external-chart" id="external-chart" role="img"></div><figcaption>Mean-error success rate (SR) on the same 32 trajectories. ReDexT requires no target-specific weight updates. ManipTrans† retains its native hand and simulator; baseline adaptations and evaluation protocols are detailed in the <a href="assets/paper.pdf?v=febb44d1917a">paper</a>.</figcaption></figure><p class="story-conclusion">ReDexT takes <strong>0.8 minutes per trajectory</strong> for initialization and rollout after IK. Processing times exclude offline IK and upstream training; workflows and concurrency differ across methods.</p></article></div></section><section class="narrative-chapter" id="adaptation" aria-labelledby="adaptation-title"><header class="chapter-heading"><div class="chapter-index"><span>Adaptation</span></div><div class="chapter-message"><h2 id="adaptation-title">Adapt once for a collection of motions</h2><p>Frozen execution provides a first pass. When higher tracking quality is needed, shared adaptation refines one policy on all target motions together.</p></div></header><div class="chapter-body"><p class="adaptation-highlight">On the full <strong>256-trajectory test set</strong>, shared adaptation raises success from <strong>55.08% to 80.08%</strong> and horizon completion from <strong>39.06% to 75.39%</strong>.</p><div class="legend"><span class="key blue">Frozen</span><span class="key ours">Shared-adapted</span></div><figure class="result-figure narrow-figure"><div aria-label="ReDexT before and after shared adaptation" class="interactive-chart" id="shared-chart" role="img"></div><figcaption>One policy jointly adapted on all 256 targets for 20,000 updates. SR measures mean tracking error; HCR additionally requires completion of the active horizon without an earlier termination signal. Adapted results describe performance on the target collection.</figcaption></figure><article class="key-evidence" id="local-adaptation-evidence"><div class="study-heading"><h3>Pretraining speeds up local adaptation</h3><p>For a single target motion, adapting ReDexT is more effective than learning from scratch. With the same 5,000 target updates, ReDexT reaches <strong>70.31% success</strong>, compared with <strong>22.66%</strong> from random initialization.</p></div><div class="legend local-evidence-legend"><span class="key ours">ReDexT</span><span class="key blue">Bootstrap only</span><span class="key gray">From scratch</span></div><div class="local-learning-grid"><figure class="result-figure"><div class="interactive-chart" id="local-learning-sr" role="img" aria-label="Local adaptation success-rate learning curves over 256 trajectories"></div></figure><figure class="result-figure"><div class="interactive-chart" id="local-learning-hcr" role="img" aria-label="Local adaptation horizon-completion learning curves over 256 trajectories"></div></figure></div><p class="local-learning-caption">Each of 256 target trajectories receives a separate policy and 5,000 updates. ReDexT and the bootstrap-only model start from shared pretraining; all three routes use the same target-learning budget. Curves show evaluations from update 501 onward.</p><p class="story-conclusion">Pretraining provides both immediate execution and a useful starting point for further learning. The <a href="assets/paper.pdf?v=febb44d1917a">paper</a> reports per-group results and tracking quality.</p></article></div></section><section class="narrative-chapter" id="embodiments" aria-labelledby="embodiments-title"><header class="chapter-heading"><div class="chapter-index"><span>Five hands</span></div><div class="chapter-message"><h2 id="embodiments-title">The same recipe works across five robot hands</h2><p>Beyond Sharpa, we apply the training recipe to Allegro, Inspire, XHand and Shadow. Each hand has its own separately trained policy, shared across that hand’s motion trajectories.</p></div></header><div class="chapter-body"><div aria-label="Hand comparison player" class="comparison-gallery" data-gallery="hands" data-reference="20201002-subject-08_20201002_105409" data-view="all" id="hands-gallery" tabindex="0"><div class="gallery-toolbar"><div class="gallery-selector"><label for="hands-reference">Trajectory</label><select data-control="reference" id="hands-reference"><option value="0f900@15">Example 1 — OAKINK2</option><option value="20200709-subject-01_20200709_143907">Example 2 — DexYCB</option><option value="20200813-subject-02_20200813_151954">Example 3 — DexYCB</option><option value="20200903-subject-04_20200903_104953">Example 4 — DexYCB</option><option value="20200903-subject-04_20200903_112757">Example 5 — DexYCB</option><option value="20200908-subject-05_20200908_144138">Example 6 — DexYCB</option><option value="20200908-subject-05_20200908_144342">Example 7 — DexYCB</option><option value="20200908-subject-05_20200908_151405">Example 8 — DexYCB</option><option value="20200918-subject-06_20200918_114325">Example 9 — DexYCB</option><option value="20200918-subject-06_20200918_114814">Example 10 — DexYCB</option><option value="20200918-subject-06_20200918_120310">Example 11 — DexYCB</option><option value="20200928-subject-07_20200928_144714">Example 12 — DexYCB</option><option value="20200928-subject-07_20200928_144931">Example 13 — DexYCB</option><option value="20200928-subject-07_20200928_154520">Example 14 — DexYCB</option><option selected="" value="20201002-subject-08_20201002_105409">Example 15 — DexYCB</option><option value="20201022-subject-10_20201022_113729">Example 16 — DexYCB</option><option value="233b9@4">Example 17 — OAKINK2</option><option value="2bae9@23">Example 18 — OAKINK2</option><option value="39e5e@0">Example 19 — OAKINK2</option><option value="3b1e6@1">Example 20 — OAKINK2</option><option value="3b1e6@3">Example 21 — OAKINK2</option><option value="639d4@2">Example 22 — OAKINK2</option><option value="6ca00@0">Example 23 — OAKINK2</option><option value="751fb@0">Example 24 — OAKINK2</option><option value="9523f@5">Example 25 — OAKINK2</option><option value="a779d@1">Example 26 — OAKINK2</option><option value="b7853@6">Example 27 — OAKINK2</option><option value="cd0ae@0">Example 28 — OAKINK2</option><option value="cfcc8@3">Example 29 — OAKINK2</option><option value="d9987@3">Example 30 — OAKINK2</option><option value="db0a0@3">Example 31 — OAKINK2</option></select><button aria-label="Previous hand comparison" data-control="prev" type="button">←</button><button aria-label="Next hand comparison" data-control="next" type="button">→</button></div><div class="gallery-view-tools"><label>View<select aria-label="Hand comparison layout" data-control="view"><option value="all">All five</option><option value="focus">Focused comparison</option></select></label><label data-compare-label="">Compare with<select aria-label="Hand comparison focus" data-control="compare"><option value="allegro">Allegro</option><option value="inspire">Inspire</option><option value="xhand">XHand</option><option value="shadow">Shadow</option></select></label></div></div><div class="gallery-case-heading"><span data-control="case-label">20201002-subject-08_20201002_105409</span><span data-control="count">15 / 31 examples</span></div><div class="gallery-playback"><button aria-pressed="true" data-control="play" type="button">Pause all</button><button data-control="restart" type="button">Restart</button><label class="gallery-timeline">Time<input aria-label="Hand comparison video time" data-control="time" max="2.0" min="0" step="0.033333" type="range" value="0"></label><output data-control="clock">0.00 s</output><select aria-label="Hand comparison playback speed" data-control="speed"><option value="0.5">0.5×</option><option selected="" value="1">1×</option><option value="2">2×</option></select></div><div class="comparison-video-grid"><figure class="gallery-panel" data-method="sharpa"><h4><button aria-label="Enlarge Sharpa video" class="gallery-enlarge" data-enlarge="sharpa" type="button">Sharpa<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="Sharpa video" autoplay="" controls="" data-method="sharpa" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/hands/014/sharpa.mp4?v=416f4173da71" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="allegro"><h4><button aria-label="Enlarge Allegro video" class="gallery-enlarge" data-enlarge="allegro" type="button">Allegro<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="Allegro video" autoplay="" controls="" data-method="allegro" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/hands/014/allegro.mp4?v=a53e6a0bb6da" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="inspire"><h4><button aria-label="Enlarge Inspire video" class="gallery-enlarge" data-enlarge="inspire" type="button">Inspire<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="Inspire video" autoplay="" controls="" data-method="inspire" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/hands/014/inspire.mp4?v=72c605286c90" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="xhand"><h4><button aria-label="Enlarge XHand video" class="gallery-enlarge" data-enlarge="xhand" type="button">XHand<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="XHand video" autoplay="" controls="" data-method="xhand" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/hands/014/xhand.mp4?v=4a5875a5092f" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure><figure class="gallery-panel" data-method="shadow"><h4><button aria-label="Enlarge Shadow video" class="gallery-enlarge" data-enlarge="shadow" type="button">Shadow<span aria-hidden="true">↗</span></button></h4><div class="gallery-window"><video aria-label="Shadow video" autoplay="" controls="" data-method="shadow" height="882" loop="" muted="" playsinline="" preload="metadata" src="_assets/media/hands/014/shadow.mp4?v=be25a623ba6c" width="600"></video><span class="clip-ended" hidden="">Clip ended</span></div></figure></div><div class="gallery-secondary-controls"><label class="gallery-advance"><input data-control="advance" type="checkbox">Auto-next trajectory</label><details class="playback-help"><summary>Playback help</summary><p>Click a video to enlarge. Focus the player, then use Space to play/pause, ←/→ for 1/30 s, Shift + ←/→ for 1 s, and Home to restart. Shorter clips hold their last frame.</p></details><p class="gallery-status" data-control="status" role="status">Loading videos…</p></div></div><p class="gallery-caption">31 motion examples across five hands. All recordings show frozen policies. For the four additional hands, frozen success exceeds physical replay of SPIDER controls by 8.20–13.67 percentage points under each hand’s scoring protocol.</p><article class="key-evidence" id="five-hand-results"><div class="study-heading"><h3>Consistent gains across five embodiments</h3><p>Every hand benefits from shared adaptation, improving both mean-error success and completion of the full motion. The training recipe carries over while each hand learns its own policy.</p></div><figure class="compact-evidence-figure"><div class="compact-table-wrap"><table class="compact-evidence-table hands-evidence-table"><thead><tr><th scope="col" rowspan="2">Robot hand</th><th scope="colgroup" colspan="2">Frozen</th><th scope="colgroup" colspan="2" class="shared-result">Shared-adapted</th></tr><tr><th scope="col">SR (%)</th><th scope="col">HCR (%)</th><th scope="col" class="shared-result">SR (%)</th><th scope="col" class="shared-result">HCR (%)</th></tr></thead><tbody><tr><th scope="row">Sharpa</th><td class="frozen-result">55.08</td><td class="frozen-result">39.06</td><td class="shared-result">80.08</td><td class="shared-result">75.39</td></tr><tr><th scope="row">Allegro</th><td class="frozen-result">51.95</td><td class="frozen-result">41.80</td><td class="shared-result">78.52</td><td class="shared-result">75.00</td></tr><tr><th scope="row">Inspire</th><td class="frozen-result">44.92</td><td class="frozen-result">27.73</td><td class="shared-result">67.19</td><td class="shared-result">65.63</td></tr><tr><th scope="row">XHand</th><td class="frozen-result">50.00</td><td class="frozen-result">35.55</td><td class="shared-result">73.83</td><td class="shared-result">68.36</td></tr><tr><th scope="row">Shadow</th><td class="frozen-result">48.83</td><td class="frozen-result">33.20</td><td class="shared-result">76.17</td><td class="shared-result">69.53</td></tr></tbody></table></div><figcaption>The same 256 OOD capture IDs are evaluated for each hand, with 20,000 shared adaptation updates. Policies are trained independently with hand-specific configurations, so these results demonstrate applicability rather than rank the hands.</figcaption></figure></article></div></section><section class="story-takeaways" id="takeaways"><div class="project-section-label">Takeaways</div><h2>Retarget a collection, not one motion at a time.</h2><p>ReDexT shifts the work toward shared training: a frozen policy handles new motions, and optional adaptation refines a target collection together. This combines reusable feedback with lower processing cost per new trajectory.</p><p class="takeaway-scope">The experiments study trajectories screened for initial stability in single-hand simulation, with a separate policy for each robot hand. Shared feedback across embodiments, bimanual manipulation and physical deployment remain open.</p><a class="project-button" href="assets/paper.pdf?v=febb44d1917a">Read the full paper <span aria-hidden="true">↗</span></a></section></main>
-<dialog aria-labelledby="video-dialog-title" class="video-dialog" id="video-dialog">
-<div class="video-dialog-heading"><h3 id="video-dialog-title">Execution</h3><button aria-label="Close enlarged video" id="video-dialog-close" type="button">×</button></div>
-<video autoplay="" controls="" id="video-dialog-player" loop="" muted="" playsinline=""></video>
-<p id="video-dialog-caption"></p>
-</dialog>
-<section aria-labelledby="citation-title" class="project-citation" id="citation"><div class="citation-heading"><div><div class="project-section-label">Reference</div><h2 id="citation-title">Citation</h2></div><button aria-describedby="citation-status" id="copy-citation" type="button">Copy BibTeX</button></div><pre><code id="citation-bibtex">@misc{shi2026redext,
-  title = {ReDexT: Learning a Generalizable Residual Policy for Dexterous Retargeting},
+    <section id="overview" class="chapter" aria-labelledby="abstract-title">
+      <figure class="project-overview">
+        <a href="assets/teaser.png" aria-label="View the full-size ReDexT overview">
+          <img src="assets/teaser.png" width="2000" height="592" alt="ReDexT adjusts inverse-kinematics commands with a residual policy. Control perturbations improve zero-shot success, and adaptation further improves success and horizon completion.">
+        </a>
+        <figcaption>ReDexT adjusts inverse-kinematics commands using reference motion and the execution state. Control augmentation improves zero-shot success in both training stages. Adaptation further improves tracking on the target trajectories.</figcaption>
+      </figure>
+      <div class="project-abstract">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Dexterous retargeting requires robot hands to reproduce human manipulation despite differences in hand morphology and contact geometry. Kinematic mappings provide robot commands, but preserving the demonstrated object motion often requires further optimization for each trajectory. We present ReDexT, a shared residual policy that adjusts these commands using the execution state and reference motion. Our training combines control augmentation with broader motion coverage to improve generalization to new trajectories. We first perturb successful optimized control sequences while retaining their motion targets, then expand training to additional trajectories using inverse-kinematics commands. On 256 benchmark cases in single-hand simulation, ReDexT achieves 56.12% zero-shot success, compared with 51.72% for ManipTrans and 49.87% for SPIDER. Adapting one policy on the evaluated targets raises success to 81.38% after 10k updates. Single-trajectory adaptation raises unseen-object success from 28.25% to 60.45% in 7.3 minutes per trajectory on average. Ablations identify control augmentation and motion coverage as the main contributors to zero-shot performance. Separately trained policies extend the procedure to four additional robot hands.</p>
+      </div>
+    </section>
+
+    <section id="comparison" class="chapter" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Baseline comparison</h2>
+      <p class="section-note">Selected reference motions across four methods. Turn off Auto-advance to loop the current motion. Playback settings apply to all galleries.</p>
+      <div id="method-videos"></div>
+      <p class="source-note">ReDexT, FlashDexRetarget, and DexTrack execute zero-shot with shared Sharpa policies. ManipTrans fits a Shadow policy to each trajectory in PhysX.</p>
+      <div class="benchmark" aria-labelledby="benchmark-title">
+        <div class="card-heading">
+          <h3 id="benchmark-title">Scores across 256 cases</h3>
+          <div class="segmented" id="benchmark-metrics" role="group" aria-label="Benchmark metric"></div>
+        </div>
+        <div id="benchmark-chart"></div>
+        <p class="chart-observation" id="benchmark-observation" aria-live="polite"></p>
+        <p class="source-note">Main paper Table 1. Bars show means and whiskers show sample SD over three seeds. IK-only is a single run. On original-source trajectories, SR for ManipTrans and DexTrack uses the Sharpa kinematic object reference.</p>
+      </div>
+    </section>
+
+    <section id="training" class="chapter" aria-labelledby="training-title">
+      <h2 id="training-title">Training ablations</h2>
+      <div>
+        <div class="card-heading controls-heading">
+          <div class="segmented" id="training-stages" role="group" aria-label="Training stage"></div>
+          <div class="segmented" id="training-metrics" role="group" aria-label="Training metric"></div>
+          <div class="segmented" id="training-update" role="group" aria-label="Adaptation checkpoint"></div>
+        </div>
+        <div id="training-chart"></div>
+        <p class="chart-observation" id="training-observation" aria-live="polite"></p>
+        <p class="source-note" id="training-source"></p>
+      </div>
+    </section>
+
+    <section id="adaptation" class="chapter" aria-labelledby="adaptation-title">
+      <h2 id="adaptation-title">Adaptation over time</h2>
+      <p class="section-note">Select a point to inspect its score, elapsed time, and change from zero-shot.</p>
+      <div>
+        <div class="card-heading controls-heading">
+          <div class="segmented" id="adaptation-modes" role="group" aria-label="Adaptation protocol"></div>
+          <div class="segmented" id="adaptation-metrics" role="group" aria-label="Adaptation metric"></div>
+        </div>
+        <div class="adaptation-layout">
+          <div class="plot-area">
+            <div id="adaptation-legend" class="plot-legend" role="group" aria-label="Choose a series to inspect"></div>
+            <div id="adaptation-chart"></div>
+          </div>
+          <aside class="point-panel" aria-live="polite">
+            <p class="case-label" id="point-series">Unseen objects</p>
+            <p class="point-value" id="point-value"></p>
+            <p class="point-change" id="point-change" hidden></p>
+            <p id="point-detail" class="point-detail"></p>
+            <label class="point-slider" for="point-step"><span id="point-step-label">Checkpoint</span><input id="point-step" type="range" min="0" max="7" value="7" step="1"></label>
+            <p id="point-context" class="micro-note"></p>
+          </aside>
+        </div>
+        <p class="chart-observation" id="adaptation-observation" hidden></p>
+        <p class="source-note" id="adaptation-source"></p>
+      </div>
+      <section class="benchmark" id="single-baseline-comparison" aria-labelledby="single-baseline-title">
+        <h3 id="single-baseline-title">Single-trajectory adaptation across methods</h3>
+        <div class="card-heading controls-heading">
+          <div class="segmented" id="single-baseline-metrics" role="group" aria-label="Comparison metric"></div>
+        </div>
+        <div class="adaptation-layout">
+          <div class="plot-area">
+            <div id="single-baseline-legend" class="plot-legend" role="group" aria-label="Choose a method to inspect"></div>
+            <div id="single-baseline-chart"></div>
+          </div>
+          <aside class="point-panel" id="single-baseline-details" aria-live="polite">
+            <p class="case-label" id="single-baseline-method"></p>
+            <p class="point-value" id="single-baseline-score"></p>
+            <p class="point-detail" id="single-baseline-point"></p>
+          </aside>
+        </div>
+        <p class="chart-observation">At the 129.0 s target, SR is 65.23% for ReDexT and 45.44% for FlashDexRetarget.</p>
+        <p class="source-note">The dashed guide marks FlashDexRetarget checkpoints unavailable during initialization. The x-axis shows mean adaptation time per trajectory from launch through checkpoint saving, with each distinct fit counted once and evaluation timed separately. Bands show sample SD across three runs of 256 cases each. See supplementary Section C.3 and Table 14 for setup details.</p>
+      </section>
+    </section>
+
+    <section id="hands" class="chapter" aria-labelledby="hands-title">
+      <h2 id="hands-title">Other hands and bimanual motion</h2>
+      <div class="gallery-controls">
+        <div class="segmented" id="hand-modes" role="group" aria-label="Embodiment display"></div>
+      </div>
+      <div id="hand-videos"></div>
+      <div id="bimanual-videos" hidden></div>
+      <p class="source-note" id="hand-note"></p>
+      <details class="data-detail"><summary>Single-run results for the additional hands</summary><div id="hand-values"></div></details>
+    </section>
+
+    <section id="protocol" class="chapter protocol" aria-labelledby="protocol-title">
+      <details id="protocol-details">
+        <summary><h2 id="protocol-title">Metrics and evaluation</h2></summary>
+        <dl>
+          <div><dt>SR</dt><dd id="metric-sr">Success rate with mean position and rotation errors at most 0.10 m and 0.50 rad.</dd></div>
+          <div><dt>Strict-SR</dt><dd id="metric-strictSr">Success rate with tighter mean error limits of 0.05 m and 0.30 rad.</dd></div>
+          <div><dt>HCR</dt><dd id="metric-hcr">Horizon completion rate without an earlier termination signal. Scoring continues after that signal, so a rollout can satisfy SR while failing HCR.</dd></div>
+          <div><dt>Object exposure</dt><dd id="metric-exposure">Seen objects appear in the training pools. Unseen objects are absent from them. All evaluation trajectories are held out from both training stages.</dd></div>
+        </dl>
+        <p class="source-note" id="metric-coverage">SR and Strict-SR require valid records covering at least 99% of the active reference interval, excluding the terminal hold.</p>
+      </details>
+    </section>
+    <section id="citation" class="chapter" aria-labelledby="citation-title">
+      <div class="card-heading">
+        <h2 id="citation-title">Citation</h2>
+        <a class="citation-download" href="assets/citation.bib" download>Download BibTeX</a>
+      </div>
+      <pre class="citation-code"><code>@misc{shi2026redext,
+  title = {{ReDexT}: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting},
   author = {Shi, Jin-Chuan and Xu, Yangjinhui and Li, Liyang and Zhu, Muzhi and Hong, Jiadong and Hu, Yue and Chen, Hao and Shen, Chunhua},
-  year = {2026}
-}</code></pre><p aria-live="polite" class="citation-status" id="citation-status" role="status"></p></section><footer class="project-footer"><a class="footer-brand" href="#top">ReDexT</a><p>Shared feedback for dexterous retargeting.</p><nav aria-label="Project resources"><a href="assets/paper.pdf?v=febb44d1917a">Paper</a><a href="https://github.com/aim-uofa/ReDexT">Code</a><a href="#citation">Citation</a><a href="LICENSES/Third-party-code-notices.txt">Third-party notices</a></nav></footer>
-
-
-</body></html>
+  year = {2026},
+  url = {https://aim-uofa.github.io/ReDexT/}
+}</code></pre>
+    </section>
+    <noscript><p>Enable JavaScript to play the videos and use the interactive charts.</p></noscript>
+    <p class="back-link"><a href="#top">Back to top ↑</a></p>
+  </main>
+  <div id="metric-tip" class="metric-tip" aria-hidden="true" hidden></div>
+  <template id="rendered-gallery">
+    <div class="rendered-gallery">
+      <p class="video-condition"><strong>Zero-shot execution</strong></p>
+      <div class="rendered-case-controls">
+        <select class="rendered-case" aria-label="Choose motion"></select>
+        <div class="case-stepper">
+          <button type="button" class="case-prev" aria-label="Previous motion">‹</button>
+          <span class="case-count" aria-live="polite"></span>
+          <button type="button" class="case-next" aria-label="Next motion">›</button>
+        </div>
+      </div>
+      <div class="rendered-stage">
+        <div class="rendered-viewport">
+          <video playsinline muted preload="auto"></video>
+          <img class="rendered-poster" alt="" draggable="false" hidden>
+          <div class="rendered-labels" aria-hidden="true"></div>
+        </div>
+        <div class="video-controls">
+          <button type="button" class="video-play">Play</button>
+          <input type="range" class="video-time" min="0" max="0" step="0.01" value="0" aria-label="Video time in seconds">
+          <span class="video-clock" aria-hidden="true"></span>
+          <select class="video-speed" aria-label="Playback speed for all galleries">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+          <div class="video-options">
+            <select class="rendered-view" aria-label="Video view"></select>
+            <button type="button" class="video-auto-advance" role="switch" aria-checked="true">
+              <span class="video-auto-track" aria-hidden="true"></span>Auto-advance
+            </button>
+          </div>
+        </div>
+        <p class="video-error" role="status" hidden></p>
+      </div>
+      <section class="tracking-errors" aria-label="Object tracking error" hidden>
+        <div class="tracking-header">
+          <h3>Object tracking error</h3>
+          <p class="tracking-time"></p>
+        </div>
+        <div class="tracking-plots">
+          <div class="tracking-pane">
+            <h4>Position <span>cm</span></h4>
+            <div class="tracking-plot"></div>
+          </div>
+          <div class="tracking-pane">
+            <h4>Rotation <span>rad</span></h4>
+            <div class="tracking-plot"></div>
+          </div>
+        </div>
+        <dl class="tracking-legend"></dl>
+        <p class="source-note">Video traces show per-frame object errors against the nearest MANO reference pose in time. Each trace ends at its last logged frame. Click either plot to seek.</p>
+      </section>
+    </div>
+  </template>
+</body>
+</html>
