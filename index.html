@@ -27,7 +27,6 @@
   <link rel="stylesheet" href="styles.css">
   <script src="site-data.js" defer></script>
   <script src="site.js" defer></script>
-  <script src="pipeline.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,106 +67,8 @@
         <summary>Abstract</summary>
         <p>Dexterous retargeting requires robot hands to reproduce human manipulation despite differences in hand morphology and contact geometry. Kinematic mappings provide robot commands, but preserving the demonstrated object motion often requires further optimization for each trajectory. We present ReDexT, a shared residual policy that adjusts these commands using the execution state and reference motion. Our training combines control augmentation with broader motion coverage to improve generalization to new trajectories. We first perturb successful optimized control sequences while retaining their motion targets, then expand training to additional trajectories using inverse-kinematics commands. On 256 benchmark cases in single-hand simulation, ReDexT achieves 56.12% zero-shot success, compared with 51.72% for ManipTrans and 49.87% for SPIDER. Adapting one policy on the evaluated targets raises success to 81.38% after 10k updates. Single-trajectory adaptation raises unseen-object success from 28.25% to 60.45% in 7.3 minutes per trajectory on average. Ablations identify control augmentation and motion coverage as the main contributors to zero-shot performance. Separately trained policies extend the procedure to four additional robot hands.</p>
       </details>
-    </section>
-
-    <section id="pipeline" class="chapter" aria-labelledby="pipeline-title">
-      <h2 id="pipeline-title">Retargeting pipeline</h2>
-      <p class="section-note">Select a module to follow its connections and read how it works.</p>
-      <div class="pipeline-board">
-        <div class="pipeline-map">
-          <section class="pipeline-lane pipeline-lane-input" aria-labelledby="pipeline-inputs-title">
-            <h3 id="pipeline-inputs-title">Training inputs</h3>
-            <div class="pipeline-inputs">
-              <button type="button" class="pipeline-module" data-module="seed" aria-pressed="false">
-                <span class="pipeline-module-title">Optimized seed commands</span>
-                <img class="pipeline-signal" src="assets/flow/optimized.png" alt="" width="224" height="61">
-                <span class="pipeline-module-label">Successful source rollouts</span>
-              </button>
-              <button type="button" class="pipeline-module" data-module="candidate" aria-pressed="false">
-                <span class="pipeline-module-title">Candidate IK commands</span>
-                <img class="pipeline-signal" src="assets/flow/ik.png" alt="" width="224" height="55">
-                <span class="pipeline-module-label">Additional reference motions</span>
-              </button>
-            </div>
-          </section>
-
-          <span class="pipeline-edge pipeline-cross" data-route="seed candidate stage1 stage2" aria-hidden="true"><i></i></span>
-
-          <section class="pipeline-lane pipeline-lane-train" aria-labelledby="pipeline-train-title">
-            <h3 id="pipeline-train-title">Policy training</h3>
-            <button type="button" class="pipeline-module" data-module="stage1" aria-pressed="true">
-              <span class="pipeline-phase">Stage 1</span>
-              <span class="pipeline-module-title">Control augmentation</span>
-              <img class="pipeline-signal" src="assets/flow/perturbation.png" alt="" width="275" height="93">
-              <span class="pipeline-module-label">Fixed targets, perturbed commands</span>
-            </button>
-            <span class="pipeline-edge pipeline-down" data-route="stage1 stage2" aria-hidden="true"><i></i></span>
-            <button type="button" class="pipeline-module" data-module="stage2" aria-pressed="false">
-              <span class="pipeline-phase">Stage 2</span>
-              <span class="pipeline-module-title">Task expansion</span>
-              <span class="pipeline-chips" aria-hidden="true">
-                <span>IK rollouts</span><b>→</b><span>Select motions</span>
-              </span>
-              <span class="pipeline-module-label">Continue training with augmented IK</span>
-            </button>
-          </section>
-
-          <span class="pipeline-edge pipeline-cross" data-route="stage2 control rollout" aria-hidden="true"><i></i></span>
-
-          <section class="pipeline-lane pipeline-lane-deploy" aria-labelledby="pipeline-deploy-title">
-            <h3 id="pipeline-deploy-title">Zero-shot deployment</h3>
-            <button type="button" class="pipeline-module" data-module="control" aria-pressed="false">
-              <span class="pipeline-module-title">Residual control</span>
-              <span class="pipeline-chips pipeline-control-sum" aria-hidden="true">
-                <span>IK command</span><b>+</b><span>Learned correction</span>
-              </span>
-              <span class="pipeline-module-label">Shared policy with simulator feedback</span>
-            </button>
-            <span class="pipeline-edge pipeline-down" data-route="control rollout" aria-hidden="true"><i></i></span>
-            <button type="button" class="pipeline-module pipeline-replay" data-module="rollout" aria-label="Inspect the held-out trajectory" aria-pressed="false">
-              <span class="pipeline-module-title">Held-out trajectory</span>
-              <span class="pipeline-reel">
-                <span class="pipeline-view pipeline-reference">
-                  <span class="pipeline-media">
-                    <img src="assets/rendered/methods/lift-a-flat-block-from-above.webp" alt="">
-                    <canvas data-view="Human reference" role="img" aria-label="Synchronized human reference motion"></canvas>
-                  </span>
-                  <span class="pipeline-view-label">Human reference</span>
-                </span>
-                <span class="pipeline-view pipeline-result">
-                  <span class="pipeline-media">
-                    <img src="assets/rendered/methods/lift-a-flat-block-from-above.webp" alt="">
-                    <canvas data-view="ReDexT" role="img" aria-label="Synchronized ReDexT zero-shot execution"></canvas>
-                  </span>
-                  <span class="pipeline-view-label">ReDexT</span>
-                </span>
-              </span>
-            </button>
-            <div class="pipeline-controls" hidden>
-              <div class="pipeline-example">
-                <label for="pipeline-case">Example</label>
-                <select id="pipeline-case"></select>
-              </div>
-              <button type="button" id="pipeline-play">Play</button>
-              <input id="pipeline-time" type="range" aria-label="Example playback position" min="0" max="0" step="0.01" value="0" disabled>
-            </div>
-            <p class="pipeline-error source-note" role="status" hidden>Motion playback is unavailable. <a href="#comparison">See the baseline gallery.</a></p>
-          </section>
-        </div>
-        <div class="pipeline-inspector" id="pipeline-inspector" aria-live="polite" aria-atomic="true">
-          <strong id="pipeline-active-title">Control augmentation</strong>
-          <p id="pipeline-active-description">Stage 1 keeps each seed motion fixed and perturbs its optimized commands. PPO trains the residual policy to track the same targets under those perturbations.</p>
-        </div>
-        <video class="pipeline-source" aria-hidden="true" muted playsinline loop preload="metadata"></video>
-      </div>
       <details class="project-detail paper-figures">
-        <summary>Figures from the paper</summary>
-        <figure class="project-overview">
-          <a href="assets/pipeline.png" aria-label="View the full-size paper pipeline figure">
-            <img src="assets/pipeline.png" width="2000" height="900" loading="lazy" alt="Two training stages use control augmentation and task expansion. At deployment the shared residual policy corrects inverse-kinematics commands using simulator feedback.">
-          </a>
-          <figcaption>Figure 2. Two-stage training and zero-shot execution.</figcaption>
-        </figure>
+        <summary>Paper overview figure</summary>
         <figure class="project-overview">
           <a href="assets/teaser.png" aria-label="View the full-size ReDexT overview">
             <img src="assets/teaser.png" width="2000" height="592" loading="lazy" alt="ReDexT adjusts inverse-kinematics commands with a residual policy. Control perturbations improve zero-shot success, and adaptation further improves success and horizon completion.">
@@ -175,6 +76,16 @@
           <figcaption>ReDexT adjusts inverse-kinematics commands using reference motion and the execution state. Control augmentation improves zero-shot success in both training stages. Adaptation further improves tracking on the target trajectories.</figcaption>
         </figure>
       </details>
+    </section>
+
+    <section id="pipeline" class="chapter" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">Retargeting pipeline</h2>
+      <figure class="project-overview">
+        <a href="assets/pipeline.png" aria-label="View the full-size paper pipeline figure">
+          <img src="assets/pipeline.png" width="2000" height="900" loading="lazy" alt="Two training stages use control augmentation and task expansion. At deployment the shared residual policy corrects inverse-kinematics commands using simulator feedback.">
+        </a>
+        <figcaption>Figure 2. Two-stage training and zero-shot execution.</figcaption>
+      </figure>
     </section>
 
     <section id="comparison" class="chapter" aria-labelledby="comparison-title">
