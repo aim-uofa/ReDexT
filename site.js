@@ -901,3 +901,9 @@ showHands();
 table(byId("hand-values"), ["Hand", "Zero-shot SR", "Zero-shot Strict-SR", "Zero-shot HCR", "Adapted 10k SR", "Adapted 10k Strict-SR", "Adapted 10k HCR"],
   data.hands.map(hand => [hand.name, ...rateMetrics.map(metric => asPercent(hand.zero[metric])),
     ...rateMetrics.map(metric => asPercent(hand.adapted[metric]))]));
+
+if (location.protocol === "file:") {
+  const citation = document.querySelector(".citation-code code").textContent;
+  const file = new Blob([citation, "\n"], {type: "application/x-bibtex;charset=utf-8"});
+  document.querySelector(".citation-download").href = URL.createObjectURL(file);
+}
